@@ -13,10 +13,10 @@ layout: default
 <main id="main" class="research-home">
   <header class="research-home__hero">
     <div class="research-home__profile">
-      <img class="research-home__portrait" src="{{ '/images/profile.jpg' | relative_url }}" alt="" width="750" height="931">
+      <img class="research-home__portrait" src="{{ '/images/profile.jpg' | relative_url }}" alt="{% if language == 'en' %}Ruolan Zhang{% else %}张若澜{% endif %}" width="750" height="931" fetchpriority="high">
       <div>
         <h1>{% if language == 'en' %}Ruolan Zhang{% else %}张若澜 <span lang="en">Ruolan Zhang</span>{% endif %}</h1>
-        <p class="research-home__affiliation">{% if language == 'en' %}Lecturer and Master's Supervisor · Navigation College, Dalian Maritime University{% else %}大连海事大学航海学院 · 讲师、硕士生导师{% endif %}</p>
+        <p class="research-home__affiliation">{% if language == 'en' %}<span>Lecturer and Master’s Supervisor</span><span>Navigation College, Dalian Maritime University</span>{% else %}<span>大连海事大学航海学院</span><span>讲师、硕士生导师</span>{% endif %}</p>
         <ul class="research-home__profiles">
           <li><a href="{{ site.author.googlescholar | escape }}">Google Scholar</a></li>
           <li><a href="https://github.com/{{ site.author.github | escape }}">GitHub</a></li>
@@ -48,18 +48,18 @@ layout: default
         <div class="research-home__stage-copy">
           <span>{{ stage.label | escape }}</span>
           <h3>{{ stage.title | escape }}</h3>
-          <p>{{ stage.text | escape }}</p>
+          <p>{{ stage.text | replace: '–', '-' | escape }}</p>
           <ul>
             {% for link in stage.links %}
-              <li><a href="{{ root | append: link[0] | append: '/' | relative_url }}">{{ link[1] | escape }} <span aria-hidden="true">↗</span></a></li>
+              <li><a href="{{ root | append: link[0] | append: '/' | relative_url }}">{{ link[1] | replace: '–', '-' | escape }}</a></li>
             {% endfor %}
           </ul>
         </div>
       </article>
     {% endfor %}
-    <p class="research-home__extensions">{{ copy.related | escape }} ·
+    <p class="research-home__extensions"><span>{{ copy.related | escape }}</span>
       {% for link in copy.extensions %}
-        <a href="{{ root | append: link[0] | append: '/' | relative_url }}">{{ link[1] | escape }}</a>{% unless forloop.last %} · {% endunless %}
+        <a href="{{ root | append: link[0] | append: '/' | relative_url }}">{{ link[1] | replace: '–', '-' | escape }}</a>
       {% endfor %}
     </p>
   </section>

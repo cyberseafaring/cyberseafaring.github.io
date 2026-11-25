@@ -13,7 +13,7 @@
                 <span class="academic-timeline__mark" aria-hidden="true">{{ item.mark | escape }}</span>
                 <strong>{{ item.institution[language] | escape }}</strong>
                 <span>{{ item.role[language] | escape }}</span>
-                <span class="academic-timeline__dates">{{ item.dates[language] | default: item.dates | escape }}</span>
+                <span class="academic-timeline__dates">{% if language == 'en' %}{{ item.dates[language] | default: item.dates | replace: ' – ', ' to ' | escape }}{% else %}{{ item.dates[language] | default: item.dates | replace: ' – 至今', ' 至今' | replace: ' – ', ' 至 ' | escape }}{% endif %}</span>
               </button>
             </li>
           {% endfor %}

@@ -14,7 +14,10 @@ layout: compress
     {% endif %}
   </head>
 
-  <body>
+  <body{% if page.layout == 'research-home' %} class="research-homepage"{% endif %}>
+    {% if page.layout == 'research-home' %}
+      <a class="profile-skip" href="#main">{% if page.lang == 'en' %}Skip to content{% else %}跳至正文{% endif %}</a>
+    {% endif %}
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}

@@ -6,9 +6,15 @@ document.querySelectorAll('[data-academic-timeline]').forEach((timeline) => {
   let hovered;
   let focused;
 
+  function positionBeacon(card) {
+    const ruler = beacon.parentElement;
+    const offset = ruler.clientWidth * Number(card.dataset.midpoint) / 100;
+    beacon.style.setProperty('--beacon-offset', offset + 'px');
+  }
+
   function displayMilestone() {
     const active = hovered || focused || selected;
-    beacon.style.setProperty('--position', active.dataset.midpoint + '%');
+    positionBeacon(active);
 
     cards.forEach((card) => {
       card.classList.toggle('is-active', card === active);
@@ -46,17 +52,32 @@ document.querySelectorAll('[data-academic-timeline]').forEach((timeline) => {
     });
   });
 
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(displayMilestone).observe(beacon.parentElement);
+  } else {
+    window.addEventListener('resize', displayMilestone);
+  }
   displayMilestone();
   timeline.classList.add('is-interactive');
 });
 
 document.querySelectorAll('[data-preview-toggle]').forEach((button) => {
   const preview = button.closest('.publication-showcase__preview');
+  const label = button.querySelector('[data-preview-label]');
   button.hidden = false;
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    new IntersectionObserver(([entry]) => {
+      preview.classList.toggle('is-in-view', entry.isIntersecting);
+    }).observe(preview);
+  } else {
+    preview.classList.add('is-in-view');
+  }
 
   button.addEventListener('click', () => {
     const playing = button.getAttribute('aria-pressed') !== 'true';
     button.setAttribute('aria-pressed', String(playing));
     preview.dataset.previewState = playing ? 'playing' : 'paused';
+    label.textContent = playing ? button.dataset.pauseLabel : button.dataset.playLabel;
   });
 });

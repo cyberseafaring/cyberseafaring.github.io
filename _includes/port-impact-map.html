@@ -18,28 +18,28 @@
         </svg>
         {% for port in site.data.port_impact %}
           {% assign label = port[map_lang].name %}
-          <a class="port-impact__marker" style="--x:{{ port.pin_x }}%;--y:{{ port.pin_y }}%" href="#port-{{ port.id }}" data-port="{{ port.id }}" aria-label="{{ label | escape }}">{{ forloop.index }}</a>
+          <a class="port-impact__marker" style="--x:{{ port.pin_x }}%;--y:{{ port.pin_y }}%" href="#port-{{ port.id }}" data-port="{{ port.id }}" aria-label="{{ label | replace: '–', '-' | escape }}">{{ forloop.index }}</a>
         {% endfor %}
       </div>
-      <figcaption><a href="https://hunan.tianditu.gov.cn/subApp/tjxz/">{% if map_lang == 'en' %}Standard map via Hunan Tianditu{% else %}底图来自湖南天地图标准地图服务{% endif %}</a> · GS(2016)1600</figcaption>
+      <figcaption><a href="https://hunan.tianditu.gov.cn/subApp/tjxz/">{% if map_lang == 'en' %}Standard map via Hunan Tianditu{% else %}底图来自湖南天地图标准地图服务{% endif %}</a> <span>GS(2016)1600</span></figcaption>
     </figure>
     <div class="port-impact__detail">
       <nav class="port-impact__choices" aria-label="{% if map_lang == 'en' %}Choose a port{% else %}选择港口{% endif %}">
         {% for port in site.data.port_impact %}
-          <a href="#port-{{ port.id }}" data-port="{{ port.id }}">{{ forloop.index }}. {{ port[map_lang].name | escape }}</a>
+          <a href="#port-{{ port.id }}" data-port="{{ port.id }}">{{ forloop.index }}. {{ port[map_lang].name | replace: '–', '-' | escape }}</a>
         {% endfor %}
       </nav>
       <div class="port-impact__readout" aria-live="polite">
         {% for port in site.data.port_impact %}
           {% assign item = port[map_lang] %}
           <article class="port-impact__record" id="port-{{ port.id }}" data-port-record="{{ port.id }}">
-            <h3>{{ item.name | escape }}</h3>
-            <p class="port-impact__period">{{ item.period | escape }}</p>
+            <h3>{{ item.name | replace: '–', '-' | escape }}</h3>
+            <p class="port-impact__period">{% if map_lang == 'en' %}{{ item.period | replace: '–', ' to ' | escape }}{% else %}{{ item.period | replace: '–', '至' | escape }}{% endif %}</p>
             <p class="port-impact__value"><strong>{{ item.value | escape }}</strong></p>
             <p class="port-impact__metric">{{ item.metric | escape }}</p>
-            <p>{{ item.detail | escape }}</p>
-            <p class="port-impact__availability">{% if map_lang == 'en' %}Annual economic loss from fog restrictions · No verified public figure{% else %}雾致禁限航年度经济损失 · 暂无可核实的公开金额{% endif %}</p>
-            <p class="port-impact__source"><a href="{{ port.url | escape }}">{{ item.record | escape }}</a>{% if item.source_url %} · <a href="{{ item.source_url | escape }}">{{ item.source | escape }}</a>{% endif %}</p>
+            <p>{% if map_lang == 'en' %}{{ item.detail | replace: '–', ' to ' | escape }}{% else %}{{ item.detail | replace: '–', '至' | escape }}{% endif %}</p>
+            <p class="port-impact__availability">{% if map_lang == 'en' %}Annual economic loss from fog restrictions. No verified public figure{% else %}雾致禁限航年度经济损失。暂无可核实的公开金额{% endif %}</p>
+            <p class="port-impact__source"><a href="{{ port.url | escape }}">{{ item.record | escape }}</a>{% if item.source_url %} <a href="{{ item.source_url | escape }}">{{ item.source | escape }}</a>{% endif %}</p>
           </article>
         {% endfor %}
       </div>

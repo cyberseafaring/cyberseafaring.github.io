@@ -21,7 +21,7 @@ tracks:
         end: 129
       - id: dmu-lecturer
         institution: {zh: "大连海事大学", en: "Dalian Maritime University"}
-        role: {zh: "讲师 · 硕士生导师", en: "Lecturer · Master's Supervisor"}
+        role: {zh: "讲师，硕士生导师", en: "Lecturer, Master’s Supervisor"}
         dates: {zh: "2020.10 – 至今", en: "2020.10 – Present"}
         mark: DMU
         tone: teal
@@ -41,7 +41,7 @@ tracks:
     entries:
       - id: dmu-bachelor
         institution: {zh: "大连海事大学", en: "Dalian Maritime University"}
-        role: {zh: "航海技术 · 本科", en: "B.S. · Navigation Technology"}
+        role: {zh: "航海技术，本科", en: "B.S. in Navigation Technology"}
         dates: "2010 – 2014"
         mark: DMU
         tone: teal
@@ -49,7 +49,7 @@ tracks:
         end: 48
       - id: kobe-master
         institution: {zh: "神户大学", en: "Kobe University"}
-        role: {zh: "海事科学 · 硕士", en: "M.S. · Maritime Science"}
+        role: {zh: "海事科学，硕士", en: "M.S. in Maritime Science"}
         dates: "2014 – 2017"
         mark: KU
         tone: blue
@@ -57,7 +57,7 @@ tracks:
         end: 84
       - id: kobe-doctorate
         institution: {zh: "神户大学", en: "Kobe University"}
-        role: {zh: "海事科学 · 博士", en: "Ph.D. · Maritime Science"}
+        role: {zh: "海事科学，博士", en: "Ph.D. in Maritime Science"}
         dates: "2017 – 2020"
         mark: KU
         tone: blue

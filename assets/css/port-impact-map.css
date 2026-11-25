@@ -1,8 +1,11 @@
+/* Hallmark · checked: 2026-11-25 · genre: editorial · built: the project · redesign: polish · v2.0.0 */
+@import url("profile-tokens.css");
+
 .port-impact {
-  --port-ink: #173646;
-  --port-teal: #126b67;
-  --port-muted: #3b5965;
-  --port-rule: #cadad9;
+  --port-ink: var(--color-ink);
+  --port-teal: var(--color-accent);
+  --port-muted: var(--color-muted);
+  --port-rule: var(--color-rule);
   margin-block: 2rem;
   color: var(--port-ink);
 }
@@ -23,13 +26,13 @@
   overflow: hidden;
   border: 1px solid var(--port-rule);
   border-radius: .65rem;
-  background: #f1f6f3;
+  background: var(--color-surface);
 }
 
 .port-impact .port-impact__figure {
   display: block;
   margin: 0;
-  background: #fff;
+  background: var(--color-paper);
 }
 
 .port-impact__map {
@@ -49,8 +52,8 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  fill: #163f55;
-  stroke: #163f55;
+  fill: var(--map-marker);
+  stroke: var(--map-marker);
   stroke-width: 1.25px;
 }
 
@@ -68,20 +71,20 @@
   width: clamp(1.4rem, 2.7vw, 1.75rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 2px solid #fff;
-  background: #163f55;
-  color: #fff;
-  font: 700 .66rem/1 sans-serif;
+  border: 2px solid var(--color-paper);
+  background: var(--map-marker);
+  color: var(--color-paper);
+  font: 700 .66rem/1 var(--font-body);
   text-decoration: none;
-  box-shadow: 0 0 0 1px #163f55;
+  box-shadow: 0 0 0 1px var(--map-marker);
 }
 
 .port-impact .port-impact__marker:hover,
 .port-impact .port-impact__marker[aria-current] {
   z-index: 1;
-  background: #9b421d;
-  box-shadow: 0 0 0 1px #9b421d;
-  color: #fff;
+  background: var(--map-marker-current);
+  box-shadow: 0 0 0 1px var(--map-marker-current);
+  color: var(--color-paper);
 }
 
 .port-impact .port-impact__figure figcaption {
@@ -105,7 +108,7 @@
 
 .port-impact .port-impact__choices a {
   padding: .22rem .52rem;
-  border: 1px solid #b0c6c3;
+  border: 1px solid var(--color-rule);
   border-radius: .22rem;
   color: var(--port-teal);
   font-size: .76rem;
@@ -114,17 +117,17 @@
 }
 
 .port-impact .port-impact__choices a:hover {
-  background: #e3edeb;
+  background: var(--map-choice-hover);
 }
 
 .port-impact .port-impact__choices [aria-current] {
   background: var(--port-teal);
   border-color: var(--port-teal);
-  color: #fff;
+  color: var(--color-paper);
 }
 
 .port-impact a:focus-visible {
-  outline: 2px solid #126b67;
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
@@ -166,6 +169,20 @@
 }
 
 @media (max-width: 880px) {
-  .port-impact__grid { grid-template-columns: 1fr; }
+  .port-impact__grid { grid-template-columns: minmax(0, 1fr); }
   .port-impact__detail { border: 0; border-top: 1px solid var(--port-rule); }
 }
+
+
+.port-impact { margin-block: 4rem; }
+.port-impact .port-impact__intro h2 { color: var(--color-ink); font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.3rem); min-width: 0; overflow-wrap: break-word; }
+.port-impact__grid { border-radius: var(--profile-radius, .3rem); }
+.port-impact .port-impact__intro p { font-size: 1rem; line-height: 1.75; }
+.port-impact .port-impact__choices a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; }
+.port-impact .port-impact__figure figcaption,
+.port-impact .port-impact__period,
+.port-impact .port-impact__availability,
+.port-impact .port-impact__source,
+.port-impact .port-impact__note { font-family: var(--font-body); font-size: .875rem; line-height: 1.65; }
+.port-impact .port-impact__metric { font-size: 1rem; }
+.port-impact__choices a:active { transform: translateY(1px); }

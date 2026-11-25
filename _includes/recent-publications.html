@@ -5,7 +5,7 @@
   <header class="publication-showcase__header">
     <h2 id="selected-publications-title">{% if paper_language == 'en' %}Selected publications{% else %}代表论文{% endif %}</h2>
     {% unless include.archive %}
-      <a href="{{ '/publications/' | relative_url }}">{% if paper_language == 'en' %}All publications{% else %}全部论文{% endif %} <span aria-hidden="true">↗</span></a>
+      <a href="{{ '/publications/' | relative_url }}">{% if paper_language == 'en' %}All publications{% else %}全部论文{% endif %}</a>
     {% endunless %}
   </header>
   {% for feature in site.data.selected_publications %}
@@ -37,27 +37,29 @@
                 <span class="publication-showcase__target"></span>
             {% endcase %}
           </div>
-          <button class="publication-showcase__toggle" type="button" data-preview-toggle aria-pressed="false" hidden>
-            <span aria-hidden="true"></span>{% if paper_language == 'en' %}Animation{% else %}动效{% endif %}
+          <button class="publication-showcase__toggle" type="button" data-preview-toggle aria-pressed="false"
+                  data-play-label="{% if paper_language == 'en' %}Play{% else %}播放{% endif %}"
+                  data-pause-label="{% if paper_language == 'en' %}Pause{% else %}暂停{% endif %}" hidden>
+            <span aria-hidden="true"></span><span data-preview-label>{% if paper_language == 'en' %}Play{% else %}播放{% endif %}</span>
           </button>
           <span class="publication-showcase__caption">{% if paper_language == 'en' %}Research illustration{% else %}研究示意{% endif %}</span>
         </div>
         <div class="publication-showcase__copy">
           <ul class="publication-showcase__topics">
             {% for topic in feature.topics[paper_language] %}
-              <li>{{ topic | escape }}</li>
+              <li>{{ topic | replace: "–", " / " | replace: " · ", " / " | escape }}</li>
             {% endfor %}
           </ul>
           <h3 lang="en"><a href="https://doi.org/{{ paper.doi | escape }}">{{ paper.title | escape }}</a></h3>
           <p class="publication-showcase__summary">{{ feature.summary[paper_language] | escape }}</p>
           <p class="publication-showcase__authors" lang="en">{{ paper.authors | escape | replace: 'Zhang, R.', '<strong>Zhang, R.</strong>' }}</p>
-          <p class="publication-showcase__venue" lang="en">{{ paper.venue | escape }} <span>· {{ paper.year }}</span></p>
+          <p class="publication-showcase__venue" lang="en">{{ paper.venue | escape }} <span>{{ paper.year }}</span></p>
           <ul class="publication-showcase__links">
             <li><a href="https://doi.org/{{ paper.doi | escape }}">DOI</a></li>
             <li><a href="{{ feature.scholar | escape }}">Google Scholar</a></li>
             {% if feature.pdf %}<li><a href="{{ feature.pdf | escape }}">PDF</a></li>{% endif %}
             {% if feature.project %}
-              <li><a href="{{ topic_root | append: feature.project | append: '/' | relative_url }}">{% if paper_language == 'en' %}Research topic{% else %}相关研究{% endif %} <span aria-hidden="true">↗</span></a></li>
+              <li><a href="{{ topic_root | append: feature.project | append: '/' | relative_url }}">{% if paper_language == 'en' %}Research topic{% else %}相关研究{% endif %}</a></li>
             {% endif %}
           </ul>
         </div>
