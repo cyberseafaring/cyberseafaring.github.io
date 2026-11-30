@@ -5,17 +5,17 @@ permalink: /talks/
 author_profile: true
 ---
 
+{% assign articles = site.pages | where: "talk_article", true | sort: "date" | reverse %}
+{% for article in articles %}
 <article class="archive__item">
-  <h2 class="archive__item-title"><a href="{{ '/talks/critical-thinking-when-agents-do-the-work/' | relative_url }}">当智能体代劳时，如何保持批判性思维 / Critical Thinking When Agents Do the Work</a></h2>
-  <p class="archive__item-excerpt">Addy Osmani · 中英文阅读笔记 / Bilingual reading notes</p>
+  <h2 class="archive__item-title"><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
+  <p>{{ article.article_author | escape }} · 发布 / Published: {{ article.date | date: "%Y-%m-%d" }} · 原文 / Original: {{ article.original_date | date: "%Y-%m-%d" }} · 预计阅读 / Reading time: {{ article.reading_minutes }} min</p>
+  <p class="archive__item-excerpt">中英文阅读笔记 / Bilingual reading notes</p>
 </article>
-
-{% if site.talkmap_link == true %}
-
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-
-{% endif %}
+{% endfor %}
 
 {% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
+  {% if post.talk_article == true %}
+    {% include archive-single-talk.html %}
+  {% endif %}
 {% endfor %}
