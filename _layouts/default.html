@@ -24,16 +24,6 @@ layout: compress
 
     {{ content }}
 
-    {% unless page.hide_site_footer or page.layout == 'research-home' %}
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% endunless %}
-
     {% include scripts.html %}
 
   </body>
