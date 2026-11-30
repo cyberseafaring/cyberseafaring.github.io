@@ -3,10 +3,16 @@ layout: single
 title: "当智能体代劳时，如何保持批判性思维"
 permalink: /talks/critical-thinking-when-agents-do-the-work/
 author_profile: true
+talk_article: true
+date: 2026-11-30
+original_date: 2026-11-03
+reading_minutes: 5
+article_author: Addy Osmani
 ---
 
 **Critical Thinking When Agents Do the Work**  
-原作者 / Author: Addy Osmani · 2026-11-03  
+原作者 / Author: Addy Osmani  
+原文日期 / Original: 2026-11-03 · 本站发布 / Published: 2026-11-30 · 预计阅读 / Reading time: 5 min  
 [查看原文及讨论 / Original article and discussion](https://x.com/addyosmani/status/2117512471930167377)
 
 ## 核心要点 / Key takeaways
