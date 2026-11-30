@@ -6,11 +6,14 @@ author_profile: true
 ---
 
 {% assign articles = site.pages | where: "talk_article", true | sort: "date" | reverse %}
-{% for article in articles %}
+{% assign pinned_articles = articles | where: "pinned", true %}
+{% assign regular_articles = articles | where_exp: "item", "item.pinned != true" %}
+{% assign ordered_articles = pinned_articles | concat: regular_articles %}
+{% for article in ordered_articles %}
 <article class="archive__item">
-  <h2 class="archive__item-title"><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
-  <p>{{ article.article_author | escape }} · 发布 / Published: {{ article.date | date: "%Y-%m-%d" }} · 原文 / Original: {{ article.original_date | date: "%Y-%m-%d" }} · 预计阅读 / Reading time: {{ article.reading_minutes }} min</p>
-  <p class="archive__item-excerpt">中英文阅读笔记 / Bilingual reading notes</p>
+  <h2 class="archive__item-title">{% if article.pinned %}<span style="font-size:0.7em;">置顶 · </span>{% endif %}<a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
+  <p>{{ article.article_author | escape }} · 发布 / Published: {{ article.date | date: "%Y-%m-%d" }}{% if article.original_date %} · 原文 / Original: {{ article.original_date | date: "%Y-%m-%d" }}{% endif %}{% if article.last_modified_at %} · 更新 / Updated: {{ article.last_modified_at | date: "%Y-%m-%d" }}{% endif %} · 预计阅读 / Reading time: {{ article.reading_minutes }} min</p>
+  <p class="archive__item-excerpt">{{ article.description | default: "中英文阅读笔记 / Bilingual reading notes" | escape }}</p>
 </article>
 {% endfor %}
 
