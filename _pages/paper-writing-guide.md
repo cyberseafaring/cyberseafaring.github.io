@@ -10,7 +10,7 @@ date: 2026-11-30
 last_modified_at: 2026-11-30
 reading_minutes: 18
 article_author: KiNavi
-description: "论文标题、四部分摘要、引言论证、六章结构、科研图表与写作 Skill 的使用建议。"
+description: "论文标题、四部分摘要、引言论证、六章结构、科研图表、绘图实例与写作 Skill 的使用建议。"
 ---
 
 作者：KiNavi · 发布：2026-11-30 · 更新：2026-11-30 · 预计阅读：18 分钟
@@ -161,6 +161,43 @@ Related Work 侧重与本文直接相关的研究及其差异，Literature Revie
 
 所有定量图都从真实数据生成，并保存绘图脚本。轴标签、单位、样本量、误差条含义、颜色和图例要完整。导出后按实际刊物尺寸检查可读性。
 
+#### 从论文样例学习结果图的设计
+
+[figures4papers](https://github.com/ChenLiu-1996/figures4papers) 收集了 Chen Liu 用于论文的 Python 绘图脚本和成图，涵盖方法比较、组成结构、学习曲线、趋势图等。学习时应先确定图要回答的问题，再参考相应脚本的数据组织、图例、颜色和排版；原图中的数据和结论属于原研究。
+
+**样例一：多方法性能比较。** 适合回答不同方法在相同测试条件下的表现差异，例如比较船舶检测方法在不同数据集上的召回率。先统一数据划分、指标定义和统计口径，再按数据集或任务分组；方法使用一致的颜色，基线与本文方法保持清晰区分。柱状图通常从零起轴；需要呈现较小差异时，可考虑点区间图并标注范围。误差线必须对应实际重复实验或统计区间，在图注中解释其含义。
+
+![论文方法比较柱状图示例](https://raw.githubusercontent.com/ChenLiu-1996/figures4papers/main/figure_ImmunoStruct/figures/bars_comparison_IEDB.png)
+
+*图示来源：[Chen Liu，figures4papers：ImmunoStruct 方法比较](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_ImmunoStruct)，原图未修改；项目采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。可查看 [绘图脚本](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_ImmunoStruct/plot_bars.py) 和 [数据文件](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_ImmunoStruct/raw_data.py)。*
+
+**样例二：学习曲线和参数变化。** 适合回答训练过程是否稳定、数据量或关键参数变化如何影响性能。例如比较不同训练样本量下 AIS 与视觉关联方法的准确率。横轴写明样本量、训练轮次或参数名称，纵轴写明指标及单位；多组实验使用相同的轴范围和尺度。若展示区间带，应注明它代表标准差、置信区间还是其他统计量，并说明重复次数。
+
+![论文学习曲线示例](https://raw.githubusercontent.com/ChenLiu-1996/figures4papers/main/figure_MACL/figures/exp_sub_learning_curves.png)
+
+*图示来源：[Chen Liu，figures4papers：MACL 学习曲线](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_MACL)，原图未修改；项目采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。参考 [绘图脚本](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_MACL/plot_exp_sub.py)。*
+
+**样例三：时间趋势图。** 适合呈现船舶流量、事故数量或研究主题随时间的变化。先确认统计时间窗口、样本来源和缺失数据处理方式，时间间隔应与实际观测一致。若数据量随年份变化，区分绝对数量和占比；不要把缺失值直接填成零。图注应说明统计口径，避免从相关趋势直接推断因果关系。
+
+![论文时间趋势图示例](https://raw.githubusercontent.com/ChenLiu-1996/figures4papers/main/figure_ophthal_review/figures/trend_by_month.png)
+
+*图示来源：[Chen Liu，figures4papers：时间趋势图](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_ophthal_review)，原图未修改；项目采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。参考 [绘图脚本](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_ophthal_review/plot_trend.py)。*
+
+制作自己的结果图时，可按以下步骤操作：
+
+1. **明确问题和数据。** 写出图要支撑的一句话结论，整理数据表中的方法、场景、指标、单位和重复实验结果。
+2. **选择表达方式。** 比较方法可用表格、柱状图或点区间图；变化趋势可用折线图；分布和异常值可用箱线图或经验累积分布图。
+3. **阅读并调整脚本。** 从对应示例出发，替换为真实数据，修改坐标、图例和颜色；统一同一篇论文中的方法名称、颜色与符号。
+4. **检查证据和可读性。** 核对数值、单位、误差线、样本量和图注；按期刊最终单栏或双栏尺寸检查字体、线条和颜色区分。
+5. **保存可复现材料。** 保存原始数据、数据处理及绘图脚本，导出适合投稿的 PDF 或 SVG 矢量图，并按期刊要求提供 PNG 或 TIFF。
+
+figures4papers 也提供 [scientific-figure-making](https://github.com/ChenLiu-1996/figures4papers/tree/main/scientific-figure-making) Skill 及设计说明。可以将仓库放在本地，在 AI 编程工具中指定该目录及真实数据文件，请工具生成绘图脚本，再自行运行和检查。例如：
+
+> 请参考 figures4papers 中 scientific-figure-making 的设计规范，为提供的实验数据编写 Python 绘图脚本。比较各方法在不同测试场景下的召回率，保留真实数据和全部实验条件；仅在提供重复实验结果时绘制误差线，并在图注中说明其定义。输出脚本、PDF 矢量图和 PNG 预览，检查坐标单位、图例及实际投稿尺寸下的可读性。
+
+仓库采用 CC BY-NC 4.0 许可。参考和复用其中的代码、图像时，应核对许可及原论文素材的权利情况，按要求注明来源；涉及商业用途或期刊再出版时，应进一步确认授权。论文中的结果图应使用自己的实验数据重新绘制。
+
+
 ### 第五章：讨论
 
 讨论应解释结果为什么出现，以及它改变了什么认识。可以先概括主要发现，再说明与原假设、已有研究或实际应用的联系，分析适用条件和局限，最后给出有针对性的完善方向。
@@ -250,6 +287,7 @@ Related Work 侧重与本文直接相关的研究及其差异，Literature Revie
 | --- | --- | --- |
 | [blader/humanizer](https://github.com/blader/humanizer) | 75.1k | 通用文字编辑 Skill，重点学习如何识别模板表达 |
 | [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills) | 55.5k | 写作与科研绘图 Skill 集合，按任务和目标期刊选择 |
+| [ChenLiu-1996/figures4papers](https://github.com/ChenLiu-1996/figures4papers) | 12.7k | 论文图表示例、Python 脚本及科研绘图 Skill，适合学习并改造结果图 |
 | [garrettj403/SciencePlots](https://github.com/garrettj403/SciencePlots) | 9.4k | Matplotlib 科研绘图样式库，用于统一图形样式 |
 | [AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) | 6.7k | 学术文字编辑 Skill，适合证据约束下的表达检查 |
 | [writing-resources/awesome-scientific-writing](https://github.com/writing-resources/awesome-scientific-writing) | 1.0k | 科学写作工具和资源清单，用于了解文档工作流 |
