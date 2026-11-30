@@ -1,14 +1,46 @@
 ---
 layout: archive
-title: "Books"
+title: "著作与教材"
 permalink: /books/
 author_profile: true
 ---
 
-{% include base_path %}
+<style>
+  .books-intro { max-width: 48rem; color: #55636c; line-height: 1.8; margin: 0 0 2rem; }
+  .books-list { display: grid; gap: 1.35rem; }
+  .book-entry { border: 1px solid #dce4e8; border-left: 4px solid #37738a; border-radius: 6px; padding: 1.45rem 1.6rem; background: #fff; }
+  .book-entry__meta { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; color: #58707b; font-size: .8rem; font-weight: 600; }
+  .book-entry__status { border-radius: 999px; background: #e8f2f3; color: #275e6d; padding: .2rem .65rem; }
+  .book-entry h2 { font-size: 1.32rem; line-height: 1.45; margin: .65rem 0 .8rem; }
+  .book-entry p { margin: .65rem 0; line-height: 1.85; }
+  .book-entry__readers { font-size: .9rem; color: #54656e; }
+  @media (max-width: 600px) { .book-entry { padding: 1.1rem; } }
+</style>
 
+<p class="books-intro">围绕智能航运、航海信息技术和工科教育改革，结合教学实践与研究工作，整理相关领域的基础知识、技术方法和应用问题。</p>
 
-{% for post in site.books %}
-  {% include archive-single.html %}
-{% endfor %}
+<div class="books-list">
+  <article class="book-entry">
+    <div class="book-entry__meta"><span>教材</span><span class="book-entry__status">即将出版</span></div>
+    <h2>《船联网技术基础》</h2>
+    <p>船舶、航道设施和岸基平台之间的信息联系日益紧密，导航设备、传感器和业务系统产生的数据需要经过采集、传输和处理，才能用于航行支持与运行管理。海上通信条件变化、设备差异以及数据时效性，也要求学习者理解技术原理及其适用条件。</p>
+    <p>本书从物联网基础出发，介绍船联网的发展、体系架构、船载感知、海上通信、数据治理与安全机制，并结合船岸协同、海事监管、远程运维和绿色航运等场景，说明数据如何服务实际航运业务。</p>
+    <p class="book-entry__readers"><strong>主编：</strong>潘明阳、张若澜<br><strong>适用读者：</strong>航海技术专业本科生，以及智能航运、海事信息化等相关领域的学习者。</p>
+  </article>
 
+  <article class="book-entry">
+    <div class="book-entry__meta"><span>专著</span><span class="book-entry__status">即将出版</span></div>
+    <h2>《大模型与智能体驱动的工科高等教育改革》</h2>
+    <p>工程问题往往涉及多个学科，而专业知识和工具持续更新，高校需要在有限的培养周期内兼顾专业基础、跨学科学习与工程实践。大模型和智能体正在改变资料检索、程序编写与方案设计的方式，也为重新安排课程内容和学习过程提供了条件。</p>
+    <p>本书结合工科人才培养需求，讨论大模型能力及工程工作方式的变化，探讨学习路径、课程设计、考核评价、教师角色、科研训练和校企协作，并关注基础设施、风险治理与教育公平。全书着眼于学生对工程问题的理解、判断和验证能力，讨论相关改革的实施路径。</p>
+    <p class="book-entry__readers"><strong>作者：</strong>张若澜、肖仲明、刘丽勤<br><strong>适用读者：</strong>高校管理者、工科教师、教育研究者、产业人员及工科学生。</p>
+  </article>
+
+  <article class="book-entry">
+    <div class="book-entry__meta"><span>著作</span><span class="book-entry__status">正在撰写</span></div>
+    <h2>《电子海图基础》</h2>
+    <p>电子海图已经成为船舶航行的重要信息基础。理解海图数据的来源、精度和更新状态，以及显示和报警的工作条件，有助于正确使用电子海图信息，也为下一代智能航海系统开发提供基础。</p>
+    <p>本书围绕电子海图数据与系统的基本原理，介绍 ENC 数据组织、空间表达、编码解析、显示规则和更新管理，梳理 ECDIS 的功能及标准体系，并讨论从 S-57 向 S-100、S-101 演进涉及的数据模型和应用问题。</p>
+    <p class="book-entry__readers"><strong>适用读者：</strong>航海类专业师生，以及从事电子海图、导航系统研发与应用的技术人员。</p>
+  </article>
+</div>
