@@ -7,13 +7,13 @@ hide_site_footer: true
 talk_article: true
 pinned: true
 date: 2026-11-30
-last_modified_at: 2026-11-30
-reading_minutes: 18
+last_modified_at: 2026-12-02
+reading_minutes: 24
 article_author: KiNavi
-description: "论文标题、四部分摘要、引言论证、六章结构、科研图表、绘图实例与写作 Skill 的使用建议。"
+description: "论文写作、科研图表与投稿指南，包含航海及交叉领域期刊的分区、适合投稿的稿件类型和大连海事大学 CARSI 文献检索方法。"
 ---
 
-作者：KiNavi · 发布：2026-11-30 · 更新：2026-11-30 · 预计阅读：18 分钟
+作者：KiNavi · 发布：2026-11-30 · 更新：2026-12-02 · 预计阅读：24 分钟
 
 这篇文章面向正在准备毕业论文、学位论文和期刊论文的本科生、研究生，整理论文写作和研究指导中的常见问题。正文中的六章结构主要适用于方法类期刊论文，学位论文可以据学校要求展开。投稿时，目标期刊的文章类型和作者指南优先。
 
@@ -25,6 +25,7 @@ description: "论文标题、四部分摘要、引言论证、六章结构、科
 - 引言每段围绕一个核心论点，通过相关研究逐步建立研究必要性。
 - 方法、公式、架构图和实验应相互对应，不能各自描述一套内容。
 - 写作 Skill 用于检查结构和改善表达，研究判断与事实核查仍由作者负责。
+- 航海方向优先从[表 2 航海类](#maritime-journals)选刊。大连海事大学同学可通过[学校统一认证访问学术资源](#dmu-carsi)。
 
 ## 一、论文写作从研究问题开始
 
@@ -294,7 +295,101 @@ figures4papers 也提供 [scientific-figure-making](https://github.com/ChenLiu-1
 
 建议从真实写作任务入手：选一段摘要、一张结果图或一个章节提纲，明确问题后使用对应工具，并逐项审阅修改。工具数量增加，不会自动改善研究质量。
 
-## 九、交稿前逐项核对
+## 九、投稿期刊怎么选
+
+本组研究涉及船舶视觉与 AIS 融合、多站雷达、会遇态势理解与避碰、电子海图与 S-100、智慧航标、船舶自主航行治理和航海教育。近年论文中，远距离小目标检测和时序态势理解发表在 Ocean Engineering，船舶精细分割与 AIS–视频关联发表在 Journal of Marine Engineering & Technology，航标沉石位置反演发表在 Ships and Offshore Structures，结合电子海图拓扑的船舶轨迹预测发表在 Journal of Ocean Engineering and Science。学生可以先看这些文章如何提出问题、选择验证场景和解释结果，再查目标刊近期同类论文。[本组论文与研究成果]({{ '/publications/' | relative_url }})
+
+先写出稿件最重要的一句话，说明研究解决了什么问题，以及哪项结果支持这个结论。用表 1 找到对应方向，**航海方向优先查表 2**。当核心贡献落在融合方法、遥感、测量、系统安全、运输环境或教育技术时，同时查表 3。
+
+### 表 1 按论文的核心贡献选刊
+
+| 论文的核心问题 | 优先查阅的期刊 | 投稿前重点核对的证据 |
+| --- | --- | --- |
+| 船桥小目标感知、雷达与 AIS 关联、低能见度交通监测 | Ocean Engineering、JMET、IEEE Journal of Oceanic Engineering | 实船或实港数据、跨场景表现、误检漏检、处理时延 |
+| COLREGs、受限水域避碰、VTS 预警、世界模型或 VLA | Ocean Engineering、The Journal of Navigation、JMET。若研究贡献可迁移到其他交通系统，再看 IEEE T-ITS、TR Part C | 会遇与航道约束、闭环或反事实测试、规则符合性、失败场景 |
+| S-100、电子海图与安全可航空间 | The Journal of Navigation、Ocean Engineering。若核心是空间数据模型或拓扑算法，再看 IJGIS、Computers & Geosciences | 数据标准、坐标与垂向基准、现有处理方法对比、航行查询验证 |
+| 智慧航标、浮标观测与参数反演 | Ocean Engineering、Applied Ocean Research、Ships and Offshore Structures、JTECH | 物理假设、现场工况、传感器校准、不确定性、独立时段验证 |
+| MASS 治理、CII、EU ETS、港航运营及航运金融 | Marine Policy、Maritime Policy & Management、Maritime Economics & Logistics。运输环境影响或物流优化可看 TR Part D、TR Part E | 政策或经济问题、指标和样本边界、对照或识别设计、稳健性 |
+| 船桥模拟器、课程改革、智能体辅助训练 | WMU Journal of Maritime Affairs、航海教育研究。若核心是学习技术和效果评估，再看 IEEE TLT、Computer Applications in Engineering Education | 学习目标、参与者及任务、评价设计、学习过程或效果证据 |
+
+**分区口径。** 英文期刊列出 **2026 年发布的 JCR 学科 JIF 分区**（基于 2025 年数据）和 **2025 年中科院升级版大类分区**，优先列出 Q1–Q3 或中科院 1–3 区的期刊。同一期刊在不同 JCR 学科的分区可能不同，表内注明采用的学科，并对部分期刊保留两个相关学科。标注 ESCI 的刊物须按学校要求另行核对收录认定。中国科学院文献情报中心自 2026 年起停止更新与发布期刊分区表。用于毕业、考核或评奖时，向学院确认采用哪套口径及哪一年的版本。[Clarivate 2026 JCR 公告](https://clarivate.com/news/clarivate-releases-journal-citation-reports-2026/) · [中国科学院文献情报中心声明](https://las.cas.cn/news/tzgg/202603/t20260327_8178738.html)
+
+### 表 2 航海类
+{: #maritime-journals}
+
+船舶航行、海洋工程及港航管理方向优先查这张表。刊名链接进入期刊官网，分区链接提供对应期刊的公开查询记录。表中稿件说明可用于初选，具体栏目和投稿类型以作者指南为准。
+
+| 期刊 | 分区 | 主要收稿方向与适合的论文 |
+| --- | --- | --- |
+| [Ocean Engineering](https://www.sciencedirect.com/journal/ocean-engineering) | [JCR Q1 · 海洋工程<br>中科院 2 区 · 工程技术](https://www.ablesci.com/journal/detail?id=rRQ2yD) | 船舶与海洋工程原创研究。适合船舶感知、避碰与控制、操纵仿真、航标及系泊论文。交通算法应说明船舶或水域约束，并用有代表性的工况验证。 |
+| [Journal of Marine Engineering & Technology（JMET）](https://www.tandfonline.com/journals/tmar20/about-this-journal) | [JCR Q1 · 船舶与海事工程<br>中科院 3 区 · 工程技术](https://www.ablesci.com/journal/detail?id=r78nBp) | 海事装备与技术应用。适合 AIS–视频融合、低能见度感知、远程船桥与自主船舶系统研究。应交代系统接口、运行条件和现场或实尺度验证。 |
+| [The Journal of Navigation](https://www.cambridge.org/core/journals/journal-of-navigation/information/about-this-journal) | [JCR Q2 · 船舶与海事工程、海洋学<br>中科院 4 区 · 工程技术](https://www.ablesci.com/journal/detail?id=D4bmZp) | 各类载体的导航科学。适合船舶定位、导航完整性、会遇风险、COLREGs 避碰、航路规划与电子海图方法。论文宜说明导航性能或航行决策如何得到改善。 |
+| [Applied Ocean Research（AOR）](https://www.sciencedirect.com/journal/applied-ocean-research) | [JCR Q2 · 海洋工程，Q1 · 海洋学<br>中科院 2 区 · 工程技术](https://www.ablesci.com/journal/detail?id=BDayND) | 偏海洋工程机理与方法。适合船舶动力响应、水动力、波流载荷、浮标系泊和物理约束反演。宜用实测、模型试验或有依据的数值结果验证机理。 |
+| [Journal of Ocean Engineering and Science（JOES）](https://www.sciencedirect.com/journal/journal-of-ocean-engineering-and-science) | [JCR Q1 · 船舶与海事工程<br>中科院 1 区 · 工程技术](https://www.ablesci.com/journal/detail?id=r00qKr) | 海洋工程与海洋科学。适合有明确海事工程约束的航迹预测、自主航行、环境建模和装备研究。全开放获取。 |
+| [IEEE Journal of Oceanic Engineering](https://beacon.ieeeoes.org/publications/ieee-journal-of-oceanic-engineering/) | [JCR Q1 · 海洋工程<br>中科院 3 区 · 工程技术](https://www.ablesci.com/journal/detail?id=rRleK5) | 海洋探测、信号处理、自主平台及海上试验。适合有观测模型、信号机理或系统贡献的雷达与 AIS 融合、无人平台感知、海洋仪器论文。 |
+| [International Journal of Naval Architecture and Ocean Engineering](https://www.sciencedirect.com/journal/international-journal-of-naval-architecture-and-ocean-engineering) | [JCR Q1 · 船舶与海事工程<br>中科院 3 区 · 工程技术](https://www.ablesci.com/journal/detail?id=r7L0Zp) | 船舶设计、操纵、水动力、推进与海洋结构。适合以操纵模型、实船尺度、推进效率或系泊响应为主的研究。全开放获取。 |
+| [Ships and Offshore Structures](https://www.tandfonline.com/journals/tsos20/about-this-journal) | [JCR Q2 · 船舶与海事工程<br>中科院 4 区 · 工程技术](https://www.ablesci.com/journal/detail?id=DYXd35) | 船舶和海洋结构系统。适合航标系泊、设施监测与维护、海上装备可靠性和现场工程验证。 |
+| [Journal of Marine Science and Application（JMSA）](https://journal.hep.com.cn/jomsaa/EN/aims) | [JCR Q2 · 船舶与海事工程 · ESCI<br>中科院 4 区 · 工程技术](https://www.ablesci.com/journal/detail?id=5V10kp) | 船海工程及其应用。适合船舶视觉感知基准、多传感器监测、船舶操纵与海洋装备论文，重视实验与工程场景的对应关系。 |
+| [Journal of Marine Science and Engineering（JMSE）](https://www.mdpi.com/journal/JMSE/about) | [JCR Q2 · 船舶与海事工程<br>中科院 3 区 · 地球科学](https://www.ablesci.com/journal/detail?id=DG6mZ5) | 海洋科学与工程原创研究、综述和简报。适合船舶目标检测与跟踪、航标感知数据集、无人船导航及传感器融合工程验证。全开放获取。 |
+| [Journal of Atmospheric and Oceanic Technology（JTECH）](https://www.ametsoc.org/AMs/index.cfm/publications/journals/journal-of-atmospheric-and-oceanic-technology/) | [JCR Q3 · 海洋工程<br>中科院 4 区 · 地球科学](https://www.ablesci.com/journal/detail?id=5gbKMp) | 海洋和大气观测技术。适合浮标仪器、风浪流测量、校准与观测质量控制。应交代原位或独立参考观测、误差及适用条件。 |
+| [Marine Policy](https://www.sciencedirect.com/journal/marine-policy) | [JCR Q1 · 国际关系学，Q2 · 环境研究<br>中科院 2 区 · 社会学](https://www.ablesci.com/journal/detail?id=5kJQVp) | 海洋政策与治理。适合 MASS 监管与责任、CII 和 EU ETS 的制度效果、海事治理的比较政策分析或实证研究。 |
+| [Maritime Policy & Management（MPM）](https://www.tandfonline.com/journals/tmpm20/about-this-journal) | [JCR Q2 · 交通运输<br>中科院 3 区 · 管理学](https://www.ablesci.com/journal/detail?id=peB8E5) | 港航经营与政策。适合航运企业运营、港口治理、船队脱碳策略、运力和航运市场研究，以及有运营问题的远程船队管理。 |
+| [Maritime Economics & Logistics（MEL）](https://link.springer.com/journal/41278/aims-and-scope) | [JCR Q1 · 交通运输<br>中科院 4 区 · 管理学](https://www.ablesci.com/journal/detail?id=5EQMN5) | 航运经济、港口和全球供应链。适合运价与市场周期、航运融资、港口效率、班轮网络或政策对成本和贸易的影响。宜给出经济机制、识别假设或可靠的模型比较。 |
+| [WMU Journal of Maritime Affairs](https://link.springer.com/journal/13437/aims-and-scope) | [JCR Q3 · 交通运输 · ESCI<br>中科院 3 区 · 工程技术](https://www.ablesci.com/journal/detail?id=poNoWr) | 海事安全、监管、人因与航海教育培训。适合自主船与远程操控监管、值班员能力培养、模拟器训练评估及跨国案例研究。 |
+
+### 表 3 交叉领域
+
+| 期刊 | 分区 | 主要收稿方向与适合的论文 |
+| --- | --- | --- |
+| [IEEE Transactions on Intelligent Transportation Systems（IEEE T-ITS）](https://ieee-itss.org/pub/t-its/) | [JCR Q1 · 运输科技<br>中科院 2 区 · 计算机科学](https://www.ablesci.com/journal/detail?id=DYQGRD) | 智能交通系统方法与实证。适合多船交互预测、交通态势理解、自动决策和人机协同。宜展示跨场景泛化及交通系统收益。 |
+| [Transportation Research Part C: Emerging Technologies](https://www.sciencedirect.com/journal/transportation-research-part-c-emerging-technologies) | [JCR Q1 · 运输科技<br>中科院 1 区 · 工程技术](https://www.ablesci.com/journal/detail?id=DXdvKD) | 新技术对交通系统运行的作用。适合航道交通预测、港区交通组织、船舶协同决策。应量化安全、效率或拥堵等系统指标。 |
+| [Information Fusion](https://www.sciencedirect.com/journal/information-fusion) | [JCR Q1 · 人工智能<br>中科院 1 区 · 计算机科学](https://www.ablesci.com/journal/detail?id=DlZBEp) | 多源、多传感器和多模态融合方法。适合具备新融合机制或可验证误差保证的雷达–AIS–视频关联、概率融合与不确定性研究。宜测试异步、缺失和分布变化。 |
+| [Expert Systems with Applications](https://www.sciencedirect.com/journal/expert-systems-with-applications) | [JCR Q1 · 人工智能<br>中科院 1 区 · 计算机科学](https://www.ablesci.com/journal/detail?id=pB2jEp) | 智能系统的设计、实现与评价。适合知识与数据结合的避碰推理、海事知识问答、语音指代解析与辅助决策。需要有代表性的基线和系统评估。 |
+| [Measurement](https://www.sciencedirect.com/journal/measurement) | [JCR Q1 · 仪器仪表<br>中科院 2 区 · 工程技术](https://www.ablesci.com/journal/detail?id=DbNm7D) | 测量科学与仪器。适合误差建模、雷达标定与定位、浮标参数可辨识性和测量不确定性。应说明被测量、参考值与可量化的误差。 |
+| [IEEE Sensors Journal](https://ieee-sensors.org/ieee-sensors-journal/) | [JCR Q1 · 仪器仪表，Q2 · 电子与电气工程<br>中科院 3 区 · 综合性期刊](https://www.ablesci.com/journal/detail?id=DGLAbr) | 传感器、传感系统与信号处理。适合航标多传感器同步与标定、雷达信号处理、边缘感知装置及传感性能实测。 |
+| [NAVIGATION: Journal of the Institute of Navigation](https://www.ion.org/navi/) | [JCR Q2 · 航空航天工程，Q3 · 遥感<br>中科院 3 区 · 地球科学](https://www.ablesci.com/journal/detail?id=5NYb9p) | 定位、导航与授时（PNT）。适合港区 GNSS 受限条件下的组合导航、定位完整性、传感器和授时误差评估。 |
+| [IEEE Transactions on Geoscience and Remote Sensing（TGRS）](https://www.grss-ieee.org/publications/transactions-on-geoscience-remote-sensing/) | [JCR Q1 · 遥感<br>中科院 1 区 · 地球科学](https://www.ablesci.com/journal/detail?id=5EBZBD) | 遥感观测与反演方法。适合突出成像、散射机理或信号处理贡献的 SAR 船舶检测、SAR–AIS 关联和跨传感器遥感融合。 |
+| [IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing（JSTARS）](https://www.grss-ieee.org/publications/journal-of-selected-topics-in-applied-earth-observations-and-remote-sensing/) | [JCR Q1 · 遥感<br>中科院 2 区 · 地球科学](https://www.ablesci.com/journal/detail?id=5NQk7p) | 地球观测应用与数据处理。适合多港区 SAR 船舶监测、遥感与 AIS 匹配、面向海岸和港区的多源遥感应用。全开放获取。 |
+| [ISPRS Journal of Photogrammetry and Remote Sensing](https://www.sciencedirect.com/journal/isprs-journal-of-photogrammetry-and-remote-sensing) | [JCR Q1 · 遥感<br>中科院 1 区 · 地球科学](https://www.ablesci.com/journal/detail?id=pBMMQr) | 摄影测量、遥感与空间信息。适合海事动态三维重建、无人机摄影测量和多视角定位。宜报告几何精度、多视角一致性和跨场景表现。 |
+| [International Journal of Applied Earth Observation and Geoinformation](https://www.sciencedirect.com/journal/international-journal-of-applied-earth-observation-and-geoinformation) | [JCR Q1 · 遥感<br>中科院 1 区 · 地球科学](https://www.ablesci.com/journal/detail?id=r7R3BD) | 地球观测的应用研究。适合以卫星、无人机等观测为核心的海岸环境、港区变化或大范围船舶活动制图。全开放获取。 |
+| [International Journal of Geographical Information Science（IJGIS）](https://www.tandfonline.com/journals/tgis20/) | [JCR Q1 · 地理学<br>中科院 1 区 · 地球科学](https://www.ablesci.com/journal/detail?id=DGLxvr) | 地理信息科学的原创方法。适合 S-100 航行空间语义、动态可航域表达、航道拓扑及多源时空查询算法。宜验证空间表示或查询能力。 |
+| [Computers & Geosciences](https://www.sciencedirect.com/journal/computers-and-geosciences) | [JCR Q1 · 地球科学综合，Q2 · 计算机跨学科应用<br>中科院 2 区 · 地球科学](https://www.ablesci.com/journal/detail?id=DaBBLr) | 面向地球科学的计算方法。适合水深、水位与流场数据的处理、动态等深线、地理空间数据转换和可复现算法。 |
+| [Ocean Modelling](https://www.sciencedirect.com/journal/ocean-modelling) | [JCR Q2 · 海洋学，Q3 · 气象与大气科学<br>中科院 2 区 · 地球科学](https://www.ablesci.com/journal/detail?id=pna8wr) | 海洋过程数值模拟与数据同化。适合以改进潮流、波浪、近岸过程预测或反演为主的论文，宜与独立实测和成熟数值模型比较。 |
+| [Frontiers in Marine Science](https://www.frontiersin.org/journals/marine-science/about) | [JCR Q1 · 海洋学<br>中科院 3 区 · 生物学](https://www.ablesci.com/journal/detail?id=rvxzB5) | 按专栏收录海洋环境、观测与技术等研究。适合从浮标现场数据提炼出可解释的海洋观测、反演或环境响应结论的论文。全开放获取。 |
+| [Reliability Engineering & System Safety（RESS）](https://www.sciencedirect.com/journal/reliability-engineering-and-system-safety) | [JCR Q1 · 工业工程<br>中科院 1 区 · 工程技术](https://www.ablesci.com/journal/detail?id=5y03ap) | 复杂系统安全与可靠性方法。适合自主船的风险传播、故障注入、运行韧性、从融合后验得到可核查风险判断与可靠性验证。 |
+| [Safety Science](https://www.sciencedirect.com/journal/safety-science) | [JCR Q1 · 工业工程<br>中科院 2 区 · 工程技术](https://www.ablesci.com/journal/detail?id=5VvJl5) | 安全管理、人因、组织与工程风险。适合远程船桥接管、VTS 告警、值班制度和安全管理措施的评估。 |
+| [Accident Analysis & Prevention](https://www.sciencedirect.com/journal/accident-analysis-and-prevention) | [JCR Q1 · 交通运输<br>中科院 1 区 · 工程技术](https://www.ablesci.com/journal/detail?id=r7XaYp) | 事故机理、风险因素与干预效果。适合海事事故和近失事件、操纵行为及安全干预的实证研究，宜说明样本来源、暴露量及混杂因素。 |
+| [Transportation Research Part D: Transport and Environment](https://www.sciencedirect.com/journal/transportation-research-part-d-transport-and-environment) | [JCR Q1 · 交通运输<br>中科院 1 区 · 工程技术](https://www.ablesci.com/journal/detail?id=528aJr) | 运输活动的环境影响及政策应对。适合 AIS–MRV 排放评估、CII 和 EU ETS 的减排效果、慢航与船队转型情景分析。 |
+| [Transportation Research Part E: Logistics and Transportation Review](https://www.sciencedirect.com/journal/transportation-research-part-e-logistics-and-transportation-review) | [JCR Q1 · 交通运输<br>中科院 1 区 · 工程技术](https://www.ablesci.com/journal/detail?id=rw4R1p) | 物流运输与运筹决策。适合船队配置、港航网络韧性、港口调度、航线或供应链风险优化，宜检验成本、服务与稳健性。 |
+| [Applied Energy](https://www.sciencedirect.com/journal/applied-energy) | [JCR Q1 · 能源与燃料<br>中科院 1 区 · 工程技术](https://www.ablesci.com/journal/detail?id=d5QZRD) | 能源系统转型与技术优化。适合以能耗与减排机理为核心的替代燃料、船队技术更新、岸电或风助推进情景研究。 |
+| [Marine Pollution Bulletin](https://www.sciencedirect.com/journal/marine-pollution-bulletin) | [JCR Q2 · 环境科学，Q1 · 海洋与淡水生物学<br>中科院 2 区 · 地球科学](https://www.ablesci.com/journal/detail?id=5jRee5) | 海洋污染观测、测量方法与环境评估。适合船舶排放、溢油或港区污染研究，宜把污染源、观测与环境影响联系起来。 |
+| [IEEE Transactions on Learning Technologies（IEEE TLT）](https://technav.ieee.org/topic/ieee-transactions-on-learning-technologies/) | [JCR Q1 · 教育与教育研究<br>中科院 3 区 · 教育学](https://www.ablesci.com/journal/detail?id=5mAWx5) | 智能辅导、仿真训练、教育游戏与学习分析。适合具备学习技术创新、过程数据或学习效果评估的航海模拟器和教学智能体研究。 |
+| [Computer Applications in Engineering Education](https://onlinelibrary.wiley.com/page/journal/10990542/homepage/productinformation.html) | [JCR Q2 · 学科教育，Q3 · 计算机跨学科应用<br>中科院 4 区 · 教育学](https://www.ablesci.com/journal/detail?id=5NQQ8p) | 工程教育中的软件、虚拟实验和课程实践。适合船舶操纵仿真、雷达或 ECDIS 实验系统及有评估设计的教学应用。 |
+
+### 表 4 中文投稿补充
+
+中文期刊可参考学会分级和学校认可的中文期刊目录。下表列出的 T1、T2 属于中国航海学会的航海领域分级。[2025 年目录评审公示](https://www.cinnet.cn/zh-hans/node/9783)
+
+| 期刊 | 等级或定位 | 主要收稿方向与适合的论文 |
+| --- | --- | --- |
+| [中国航海](https://zghh.cinnet.cn/submission-guidelines) | 航海领域 T1 | 航海科技学术研究。适合船舶交通安全、智能航行、通航环境、海事装备与管理的原创论文。 |
+| [大连海事大学学报](https://xb.dlmu.edu.cn/CN/news/news3.shtml) | 航海领域 T1 | 交通运输、船舶与海洋工程、信息技术等。适合航道交通、船舶控制、电子海图和海事感知的技术研究。 |
+| [航海技术](https://www.cinnet.cn/zh-hans/node/5507) | 航海领域 T2 | 航海应用技术与工程经验。适合实船操作、安全与应急、引航、装备实用技术及典型案例分析。 |
+| [航海教育研究](https://hhjy.cbpt.cnki.net/EditorD2N/PromptPageInfo.aspx?c=1&t=v) | 航海教育专业期刊，等级按校内目录核对 | 航海教育与培训、课程改革、实训评价等。适合有课程设计、课堂或训练材料支持的教学研究。 |
+
+确定目标刊前，在官网检查作者指南、近两年同题论文、是否接受相应稿件类型，以及是否提供订阅发表路径。全开放获取期刊的文章处理费、资助和减免以当期官网为准。建议预选两到三本，按**研究问题、证据与读者的匹配度**排序。对每一本记录两三篇直接相关的近期论文，并写清自己的新增证据在哪里。
+
+## 十、大连海事大学学生怎样查文献
+{: #dmu-carsi}
+
+**校外优先从 [CARSI 登录入口](https://ds.carsi.edu.cn/login/index.html) 进入。** 在机构框选择大连海事大学，跳转后使用学校统一身份认证账号登录，再在资源列表里搜索数据库或出版商。CARSI 聚合了中国知网（CNKI）、Web of Science、ScienceDirect 等资源，进入后能浏览和下载的内容取决于学校已开通的权限。[CARSI 平台说明](https://www.carsi.edu.cn/aboutCARSI.html) · [大连海事大学校外访问指引](https://www.sohu.com/a/976867624_121106822)
+
+1. **检索中文文献。** 在中国知网用主题词查中文期刊、学位论文和会议论文。例如，分别用智慧航标、船舶避碰、电子海图和船舶交通服务查相关综述，再根据题名和关键词缩小范围。
+2. **检索英文文献。** 在 Web of Science 用主题词检索，按年份和来源期刊缩小范围，再顺着参考文献和施引文献追踪。比如从 `("maritime autonomous surface ship*" OR "autonomous ship*") AND ("collision avoidance" OR COLREGs)` 开始查自主航行与避碰文献。
+3. **定位全文。** 用题名或 DOI 到学校已开通的出版商平台找正式版。Elsevier 期刊可查 ScienceDirect，IEEE 期刊和标准可查 IEEE Xplore，Springer Nature 期刊可查 Springer Nature Link。若 CARSI 资源未显示或全文需要付费，先核对图书馆的订阅范围和卷期，再按学校说明使用 VPN 或咨询图书馆。[图书馆数据库导航](https://lib.dlmu.edu.cn/newnav/index.asp) · [学校 VPN 访问说明](https://iec.dlmu.edu.cn/info/1018/7103.htm)
+4. **复核分区。** 查分区时，在学校已开通权限的情况下进入 Journal Citation Reports，记录期刊名或 ISSN、JCR 版本、学科和四分位；查收录时同时核对 SCIE、SSCI 或 ESCI。[Journal Citation Reports](https://jcr.clarivate.com/) · [Clarivate Master Journal List](https://mjl.clarivate.com/)
+
+## 十一、交稿前逐项核对
 
 - 标题是否体现具体问题与方法贡献，是否超过实际证据支持的范围？
 - 摘要是否具备四部分内容，关键结果是否来自正文？
@@ -306,6 +401,7 @@ figures4papers 也提供 [scientific-figure-making](https://github.com/ChenLiu-1
 - 讨论是否解释结果、说明适用条件并提出具体局限？
 - 结论是否呼应摘要，并提供已经在正文建立的数值依据？
 - 五项写作问题是否检查，数值、引用和限定是否在润色后保真？
+- 是否核对目标期刊的收稿范围、稿件类型、分区口径和出版费用？
 
 每一篇论文都应清楚回答：研究了什么问题，为什么采用这个方法，证据支持了什么结论。写作过程中遇到讲不清的地方，要回到问题、方法和实验本身继续梳理。
 
