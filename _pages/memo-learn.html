@@ -1,0 +1,44 @@
+---
+layout: archive
+title: "学习栏"
+permalink: /memo/learn/
+author_profile: true
+---
+
+<style>
+  .learn-crumb { font-size: .82rem; color: #6b7c85; margin: 0 0 1.2rem; }
+  .learn-crumb a { color: #2f6f7e; text-decoration: none; }
+  .learn-crumb a:hover { text-decoration: underline; }
+  .learn-intro { max-width: 48rem; color: #55636c; line-height: 1.9; margin: 0 0 2.2rem; }
+  .learn-grid { display: grid; gap: 1.2rem; }
+  .learn-card { display: block; border: 1px solid #dce4e8; border-left: 4px solid #277c78; border-radius: 6px; padding: 1.4rem 1.6rem; background: #fff; text-decoration: none; color: inherit; transition: border-color .15s ease, transform .15s ease; }
+  .learn-card:hover { border-color: #9fc0c4; border-left-color: #1d5f5c; transform: translateY(-1px); text-decoration: none; }
+  .learn-card__meta { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; color: #58707b; font-size: .78rem; font-weight: 600; letter-spacing: .02em; }
+  .learn-card__tag { border-radius: 999px; background: #e8f2f3; color: #275e6d; padding: .18rem .6rem; }
+  .learn-card h2 { font-size: 1.24rem; line-height: 1.45; margin: .7rem 0 .55rem; color: #1d4551; }
+  .learn-card p { margin: 0; color: #55636c; line-height: 1.8; font-size: .94rem; }
+  .learn-card__foot { margin-top: .9rem; font-size: .82rem; color: #6b7c85; }
+  .learn-empty { border: 1px dashed #cfdbdf; border-radius: 6px; padding: 2.4rem 1.4rem; text-align: center; color: #7b8b93; font-size: .9rem; }
+  @media (max-width: 600px) { .learn-card { padding: 1.1rem 1.2rem; } }
+</style>
+
+<p class="learn-crumb"><a href="/memo/">Memo</a> / 学习栏</p>
+
+<p class="learn-intro">这里按专题整理学习笔记。每个专题围绕一个技术主题，从"它解决什么问题"开始，逐篇往下拆到结构和实现，尽量让第一次接触的人也能跟上，同时保留足够的技术细节，方便回头查证。</p>
+
+<div class="learn-grid">
+
+  <a class="learn-card" href="/memo/learn/pi-harness/">
+    <div class="learn-card__meta">
+      <span class="learn-card__tag">专题 01</span>
+      <span>智能体 · Harness</span>
+      <span>1 篇</span>
+    </div>
+    <h2>智能体-Harness（Pi）</h2>
+    <p>以一个真实的开源 agent harness 为样本，拆开"拼上下文、要回复、跑工具、存过程"这四件事分别怎么做，理解一个编码智能体从模型调用到会话管理的完整链路。</p>
+    <div class="learn-card__foot">最近更新：2026-12-03</div>
+  </a>
+
+</div>
+
+<div class="learn-empty">更多专题在整理中。如果你希望先看到某个主题，欢迎通过 About 页面的方式告诉我。</div>

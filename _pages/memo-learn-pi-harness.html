@@ -1,0 +1,89 @@
+---
+layout: archive
+title: "智能体-Harness（Pi）"
+permalink: /memo/learn/pi-harness/
+author_profile: true
+---
+
+<style>
+  .topic-crumb { font-size: .82rem; color: #6b7c85; margin: 0 0 1.2rem; }
+  .topic-crumb a { color: #2f6f7e; text-decoration: none; }
+  .topic-crumb a:hover { text-decoration: underline; }
+  .topic-intro { max-width: 48rem; color: #55636c; line-height: 1.9; margin: 0 0 1.4rem; }
+  .topic-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem 1.6rem; margin: 0 0 2.4rem; padding: 0; list-style: none; }
+  .topic-facts li { border-top: 2px solid #277c78; padding-top: .55rem; font-size: .88rem; color: #55636c; }
+  .topic-facts strong { display: block; color: #1d4551; font-size: .95rem; margin-bottom: .2rem; }
+  .topic-section-title { font-size: 1.05rem; color: #1d4551; margin: 2.2rem 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid #dce4e8; }
+  .topic-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  .topic-item { border: 1px solid #dce4e8; border-radius: 6px; background: #fff; padding: 1.2rem 1.4rem; }
+  .topic-item__head { display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; }
+  .topic-item__num { font-size: .78rem; font-weight: 700; color: #277c78; letter-spacing: .04em; }
+  .topic-item h3 { margin: 0; font-size: 1.1rem; line-height: 1.5; }
+  .topic-item h3 a { color: #1d4551; text-decoration: none; }
+  .topic-item h3 a:hover { color: #277c78; text-decoration: underline; }
+  .topic-item p { margin: .5rem 0 0; color: #55636c; line-height: 1.8; font-size: .92rem; }
+  .topic-item__meta { margin-top: .7rem; font-size: .8rem; color: #6b7c85; }
+  .topic-item--pending { background: #fafcfc; border-style: dashed; }
+  .topic-item--pending h3 { color: #7b8b93; font-weight: 500; }
+  .topic-item--pending p { color: #8a9aa1; }
+  .topic-back { margin-top: 2.4rem; font-size: .88rem; }
+  .topic-back a { color: #2f6f7e; text-decoration: none; }
+  .topic-back a:hover { text-decoration: underline; }
+</style>
+
+<p class="topic-crumb"><a href="/memo/">Memo</a> / <a href="/memo/learn/">学习栏</a> / 智能体-Harness（Pi）</p>
+
+<p class="topic-intro">大模型本身只会"接着往下写"，是 harness（骨架、外壳）让它变成一个能自己读文件、跑命令、改代码的智能体。这个专题以一个真实、可读、规模适中的开源实现——Pi——为样本，沿着"一次请求怎么发出去、一个工具怎么被执行、一段历史怎么被保存"这三条线，把 agent 的内部结构拆开看。</p>
+
+<ul class="topic-facts">
+  <li><strong>样本</strong>Pi（earendil-works/pi），MIT 协议，TypeScript</li>
+  <li><strong>关注点</strong>分层结构、对话循环、会话树、扩展机制</li>
+  <li><strong>前置知识</strong>会写一点 TypeScript，用过任意 LLM API</li>
+  <li><strong>读法</strong>按编号顺序读，每篇独立可看</li>
+</ul>
+
+<h2 class="topic-section-title">文章</h2>
+
+<ul class="topic-list">
+
+  <li class="topic-item">
+    <div class="topic-item__head">
+      <span class="topic-item__num">01</span>
+      <h3><a href="/memo/learn/pi-harness/what-is-pi/">深入浅出认识 Pi</a></h3>
+    </div>
+    <p>从 agent harness 真正要解决的四个问题出发，讲清 Pi 的四层结构、一次对话的完整旅程、会话为什么是一棵树、扩展体系能做什么，以及它为什么故意不做权限系统和子智能体。文末给出一条读源码的路线。</p>
+    <div class="topic-item__meta">2026-12-03 · 约 18 分钟 · 全景导读</div>
+  </li>
+
+</ul>
+
+<h2 class="topic-section-title">后续计划</h2>
+
+<ul class="topic-list">
+  <li class="topic-item topic-item--pending">
+    <div class="topic-item__head">
+      <span class="topic-item__num">02</span>
+      <h3>会话树与上下文压缩</h3>
+    </div>
+    <p>把 JSONL 的树结构、活动分支重建、fork 与 clone、摘要式压缩讲透，并讨论"为什么不是简单的消息数组"。</p>
+    <div class="topic-item__meta">计划中</div>
+  </li>
+  <li class="topic-item topic-item--pending">
+    <div class="topic-item__head">
+      <span class="topic-item__num">03</span>
+      <h3>写一个 Pi 扩展</h3>
+    </div>
+    <p>从零写一个扩展：注册工具、拦截工具调用、改写上下文、加一个斜杠命令，并说明什么时候该用扩展、什么时候该用技能。</p>
+    <div class="topic-item__meta">计划中</div>
+  </li>
+  <li class="topic-item topic-item--pending">
+    <div class="topic-item__head">
+      <span class="topic-item__num">04</span>
+      <h3>从 CLI 到可恢复的服务端</h3>
+    </div>
+    <p>对比 coding-agent 的 JSONL 会话与 durable 的"先落盘再输出"，讲清崩溃恢复、事务提交和每会话一个 worker 的取舍。</p>
+    <div class="topic-item__meta">计划中</div>
+  </li>
+</ul>
+
+<p class="topic-back"><a href="/memo/learn/">← 返回学习栏</a></p>
