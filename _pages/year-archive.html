@@ -32,6 +32,7 @@ redirect_from:
 <section class="ml-section">
   <h2 class="ml-section-title">随笔归档</h2>
 
+{% if site.posts.size > 0 %}
 {% capture written_year %}'None'{% endcapture %}
 {% for post in site.posts %}
   {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
@@ -41,4 +42,7 @@ redirect_from:
   {% endif %}
   {% include archive-single.html %}
 {% endfor %}
+{% else %}
+<p class="ml-empty">暂无随笔。新的零散记录会归档在这里。</p>
+{% endif %}
 </section>
