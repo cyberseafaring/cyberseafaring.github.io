@@ -1,0 +1,288 @@
+/* Styles for the Memo learning section (/memo/learn/). Loaded only on pages
+   that set `memo_learn: true` in their front matter. */
+
+.ml-crumb {
+  font-size: .82rem;
+  color: #6b7c85;
+  margin: 0 0 1.3rem;
+}
+.ml-crumb a {
+  color: #2f6f7e;
+  text-decoration: none;
+}
+.ml-crumb a:hover {
+  text-decoration: underline;
+}
+
+.ml-intro {
+  max-width: 48rem;
+  color: #55636c;
+  line-height: 1.9;
+  margin: 0 0 2rem;
+}
+
+.ml-lead {
+  font-size: 1.02rem;
+  line-height: 1.9;
+  color: #3d4b53;
+  border-left: 3px solid #277c78;
+  padding-left: 1rem;
+  margin: 0 0 1.8rem;
+}
+
+.ml-meta {
+  font-size: .82rem;
+  color: #6b7c85;
+  margin: -.8rem 0 1.8rem;
+  letter-spacing: .01em;
+}
+
+.ml-toc {
+  border: 1px solid #dce4e8;
+  border-radius: 6px;
+  padding: 1rem 1.3rem;
+  margin: 0 0 2rem;
+  background: #f7fafb;
+}
+.ml-toc p {
+  margin: 0 0 .5rem;
+  font-weight: 600;
+  color: #275e6d;
+  font-size: .9rem;
+  letter-spacing: .02em;
+}
+.ml-toc ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: .9rem;
+  line-height: 1.9;
+}
+.ml-toc a {
+  color: #35545f;
+  text-decoration: none;
+}
+.ml-toc a:hover {
+  color: #277c78;
+  text-decoration: underline;
+}
+
+.ml-note {
+  border-left: 3px solid #b98a2f;
+  background: #fdf8ee;
+  padding: .85rem 1.1rem;
+  margin: 1.6rem 0;
+  font-size: .92rem;
+  line-height: 1.85;
+  color: #4a4232;
+}
+.ml-note--info {
+  border-left-color: #37738a;
+  background: #f2f7f9;
+  color: #2c4a55;
+}
+
+.ml-figure {
+  margin: 2rem 0;
+}
+.ml-figure figcaption {
+  font-size: .82rem;
+  color: #6b7c85;
+  text-align: center;
+  margin-top: .6rem;
+}
+.ml-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #dce4e8;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.ml-end {
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #dce4e8;
+  font-size: .85rem;
+  color: #6b7c85;
+}
+
+/* Card lists: learning index, topic article list, memo hub */
+.ml-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+.ml-card {
+  display: block;
+  border: 1px solid #dce4e8;
+  border-left: 4px solid #277c78;
+  border-radius: 6px;
+  padding: 1.4rem 1.6rem;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .15s ease, transform .15s ease;
+}
+a.ml-card:hover {
+  border-color: #9fc0c4;
+  border-left-color: #1d5f5c;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+.ml-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+  color: #58707b;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.ml-tag {
+  border-radius: 999px;
+  background: #e8f2f3;
+  color: #275e6d;
+  padding: .18rem .6rem;
+}
+.ml-card h2,
+.ml-card h3 {
+  font-size: 1.22rem;
+  line-height: 1.45;
+  margin: .7rem 0 .55rem;
+  color: #1d4551;
+}
+.ml-card p {
+  margin: 0;
+  color: #55636c;
+  line-height: 1.8;
+  font-size: .94rem;
+}
+.ml-card__foot {
+  margin-top: .85rem;
+  font-size: .82rem;
+  color: #6b7c85;
+}
+.ml-empty {
+  border: 1px dashed #cfdbdf;
+  border-radius: 6px;
+  padding: 1.6rem 1.4rem;
+  text-align: center;
+  color: #7b8b93;
+  font-size: .9rem;
+  margin-top: 1.2rem;
+}
+
+/* Topic page */
+.ml-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .8rem 1.6rem;
+  margin: 0 0 2.2rem;
+  padding: 0;
+  list-style: none;
+}
+.ml-facts li {
+  border-top: 2px solid #277c78;
+  padding-top: .55rem;
+  font-size: .88rem;
+  color: #55636c;
+}
+.ml-facts strong {
+  display: block;
+  color: #1d4551;
+  font-size: .95rem;
+  margin-bottom: .2rem;
+}
+
+.ml-section-title {
+  font-size: 1.05rem;
+  color: #1d4551;
+  margin: 2.2rem 0 1rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid #dce4e8;
+}
+
+.ml-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .9rem;
+}
+.ml-item {
+  border: 1px solid #dce4e8;
+  border-radius: 6px;
+  background: #fff;
+  padding: 1.2rem 1.4rem;
+}
+.ml-item__head {
+  display: flex;
+  align-items: baseline;
+  gap: .7rem;
+  flex-wrap: wrap;
+}
+.ml-item__num {
+  font-size: .78rem;
+  font-weight: 700;
+  color: #277c78;
+  letter-spacing: .04em;
+}
+.ml-item h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.ml-item h3 a {
+  color: #1d4551;
+  text-decoration: none;
+}
+.ml-item h3 a:hover {
+  color: #277c78;
+  text-decoration: underline;
+}
+.ml-item p {
+  margin: .5rem 0 0;
+  color: #55636c;
+  line-height: 1.8;
+  font-size: .92rem;
+}
+.ml-item__meta {
+  margin-top: .7rem;
+  font-size: .8rem;
+  color: #6b7c85;
+}
+.ml-item--pending {
+  background: #fafcfc;
+  border-style: dashed;
+}
+.ml-item--pending h3 {
+  color: #7b8b93;
+  font-weight: 500;
+}
+.ml-item--pending p {
+  color: #8a9aa1;
+}
+
+.ml-back {
+  margin-top: 2.4rem;
+  font-size: .88rem;
+}
+.ml-back a {
+  color: #2f6f7e;
+  text-decoration: none;
+}
+.ml-back a:hover {
+  text-decoration: underline;
+}
+
+.ml-section {
+  margin: 0 0 2.6rem;
+}
+
+@media (max-width: 600px) {
+  .ml-card,
+  .ml-item {
+    padding: 1.1rem 1.2rem;
+  }
+}

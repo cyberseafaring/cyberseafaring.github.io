@@ -3,35 +3,17 @@ layout: single
 title: "深入浅出认识 Pi"
 permalink: /memo/learn/pi-harness/what-is-pi/
 author_profile: true
+memo_learn: true
 date: 2026-12-03
 reading_minutes: 18
 description: "从一个 agent harness 真正要解决的四个问题出发，拆开 Pi 的分层结构、对话循环、会话树和扩展体系，最后给出一条读源码的路线。"
 ---
 
-<style>
-  .pi-crumb { font-size: .82rem; color: #6b7c85; margin: 0 0 1.4rem; }
-  .pi-crumb a { color: #2f6f7e; text-decoration: none; }
-  .pi-crumb a:hover { text-decoration: underline; }
-  .pi-lead { font-size: 1.02rem; line-height: 1.9; color: #3d4b53; border-left: 3px solid #277c78; padding-left: 1rem; margin: 0 0 1.8rem; }
-  .pi-toc { border: 1px solid #dce4e8; border-radius: 6px; padding: 1rem 1.3rem; margin: 0 0 2rem; background: #f7fafb; }
-  .pi-toc p { margin: 0 0 .5rem; font-weight: 600; color: #275e6d; font-size: .9rem; letter-spacing: .02em; }
-  .pi-toc ol { margin: 0; padding-left: 1.2rem; font-size: .9rem; line-height: 1.9; }
-  .pi-toc a { color: #35545f; text-decoration: none; }
-  .pi-toc a:hover { color: #277c78; text-decoration: underline; }
-  .pi-note { border-left: 3px solid #b98a2f; background: #fdf8ee; padding: .85rem 1.1rem; margin: 1.5rem 0; font-size: .92rem; line-height: 1.85; color: #4a4232; }
-  .pi-figure { margin: 2rem 0; }
-  .pi-figure figcaption { font-size: .82rem; color: #6b7c85; text-align: center; margin-top: .6rem; }
-  .pi-figure svg { display: block; width: 100%; height: auto; border: 1px solid #dce4e8; border-radius: 6px; background: #fff; }
-  .page__content table { font-size: .9rem; }
-  .page__content table th { background: #f0f5f7; }
-  .pi-end { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid #dce4e8; font-size: .85rem; color: #6b7c85; }
-</style>
+<p class="ml-crumb"><a href="/memo/">Memo</a> / <a href="/memo/learn/">学习栏</a> / <a href="/memo/learn/pi-harness/">智能体-Harness（Pi）</a></p>
 
-<p class="pi-crumb"><a href="/memo/">Memo</a> / <a href="/memo/learn/">学习栏</a> / <a href="/memo/learn/pi-harness/">智能体-Harness（Pi）</a></p>
+<p class="ml-lead">第一次打开 Pi 的仓库，很容易被吓到：十几个包、二十多万行代码、几百个测试文件。但把它的结构摊开看，核心其实只有一个循环和一棵树——循环负责"问模型、跑工具"，树负责"记住发生过什么"。其余的一切，都是在给这两件事加可替换的零件。</p>
 
-<p class="pi-lead">第一次打开 Pi 的仓库，很容易被吓到：十几个包、二十多万行代码、几百个测试文件。但把它的结构摊开看，核心其实只有一个循环和一棵树——循环负责"问模型、跑工具"，树负责"记住发生过什么"。其余的一切，都是在给这两件事加可替换的零件。</p>
-
-<div class="pi-toc">
+<div class="ml-toc">
 <p>本文目录</p>
 <ol>
   <li><a href="#problem">先把问题拆开</a></li>
@@ -59,13 +41,13 @@ description: "从一个 agent harness 真正要解决的四个问题出发，拆
 
 Pi 的选择是把它们拆成互相不认识的包，只留两个公共底座。这就是理解整个项目的起点。
 
-<div class="pi-note"><strong>一句话定义：</strong>Pi 是一个"最小、可扩展的 agent harness"（智能体骨架）。它不预设你的工作流，而是提供零件和装配方式，让你按自己的习惯拼。</div>
+<div class="ml-note"><strong>一句话定义：</strong>Pi 是一个"最小、可扩展的 agent harness"（智能体骨架）。它不预设你的工作流，而是提供零件和装配方式，让你按自己的习惯拼。</div>
 
 ## 二、四层结构：谁依赖谁 {#layers}
 
 仓库是一个 npm workspaces 单仓库，根目录 `package.json` 里写死了构建顺序，这个顺序本身就是依赖图：
 
-<figure class="pi-figure">
+<figure class="ml-figure">
 <svg viewBox="0 0 680 470" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Pi 的四层结构</title>
 <desc>应用层、运行时层、能力接入层、基础设施层，上层依赖下层。</desc>
@@ -137,7 +119,7 @@ Pi 的选择是把它们拆成互相不认识的包，只留两个公共底座�
 
 `pi-agent-core` 只有十几个文件，核心是两个：`agent-loop.ts` 里的循环，和 `agent.ts` 里的状态机。循环做的事可以用一张图说完：
 
-<figure class="pi-figure">
+<figure class="ml-figure">
 <svg viewBox="0 0 680 210" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>一次对话的四个阶段</title>
 <desc>组装请求、模型响应、执行工具、写入会话，再由工具结果触发下一轮。</desc>
@@ -231,7 +213,7 @@ Pi 自带八个工具：读文件、写文件、改文件、bash、PowerShell、
 
 这三样加上主题，可以打包成"Pi 包"，通过 npm 或 git 分发——相当于给 agent 装应用。
 
-<div class="pi-note"><strong>必须知道的一点：</strong>Pi 没有内置的权限系统。它不限制文件系统、进程、网络和凭据访问，扩展也在同一个进程里以同样的权限运行。项目文档写得很直白：需要边界就上容器。官方给了三种方案——把工具调用路由进本地 Linux 微虚拟机、整进程跑进 Docker、或者跑进策略控制的沙箱。这不是遗漏，是有意的取舍：权限系统会拖慢每一次工具调用，而 Pi 假设你清楚自己在什么环境里跑它。</div>
+<div class="ml-note"><strong>必须知道的一点：</strong>Pi 没有内置的权限系统。它不限制文件系统、进程、网络和凭据访问，扩展也在同一个进程里以同样的权限运行。项目文档写得很直白：需要边界就上容器。官方给了三种方案——把工具调用路由进本地 Linux 微虚拟机、整进程跑进 Docker、或者跑进策略控制的沙箱。这不是遗漏，是有意的取舍：权限系统会拖慢每一次工具调用，而 Pi 假设你清楚自己在什么环境里跑它。</div>
 
 ## 六、两条产品线 {#lines}
 
@@ -298,4 +280,4 @@ await session.prompt("把 tests 目录下失败的用例修好");
 
 **不太适合**：想要开箱即用的完整产品的人（Pi 故意不做子智能体、不做计划模式，这些留给你自己装）；需要开箱即用的权限隔离的人（要自己上容器）；完全不想碰代码的人。
 
-<div class="pi-end">本文基于 Pi 仓库 v1.7.0 的源码整理。文中提到的包名、目录和行数以该版本为准；项目迭代较快，读之前建议先看一眼当前版本的 `README.md` 和 `AGENTS.md`。</div>
+<div class="ml-end">本文基于 Pi 仓库 v1.7.0 的源码整理。文中提到的包名、目录和行数以该版本为准；项目迭代较快，读之前建议先看一眼当前版本的 `README.md` 和 `AGENTS.md`。</div>
