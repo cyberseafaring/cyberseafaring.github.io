@@ -4,7 +4,7 @@ title: "Claude Code 团队如何进行代码审查"
 permalink: /talks/how-claude-code-team-does-code-review/
 author_profile: true
 talk_article: true
-date: 2026-11-30 12:00:00 +0800
+date: 2026-11-30
 reading_minutes: 15
 article_author: Addy Osmani
 description: "Claude Code 团队如何结合自动化审查、风险分级、人工把关和快速回滚管理代码变更。"
