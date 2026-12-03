@@ -75,52 +75,52 @@ Pi 的选择是把它们拆成互相不认识的包，只留两个公共底座�
 </marker>
 </defs>
 <rect x="40" y="24" width="600" height="88" rx="14" fill="#eef4f6" stroke="#8fb3bd" stroke-width="0.5"/>
-<text x="56" y="44" font-family="var(--font-sans)" font-size="12" fill="#4a6b76">应用层</text>
+<text x="56" y="44" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#4a6b76">应用层</text>
 <rect x="56" y="54" width="274" height="44" rx="7" fill="#d3e5e9" stroke="#37738a" stroke-width="0.5"/>
-<text x="193" y="70" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi（coding-agent）</text>
-<text x="193" y="87" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">命令行产品，四种运行模式</text>
+<text x="193" y="70" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi（coding-agent）</text>
+<text x="193" y="87" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">命令行产品，四种运行模式</text>
 <rect x="350" y="54" width="274" height="44" rx="7" fill="#d3e5e9" stroke="#37738a" stroke-width="0.5"/>
-<text x="487" y="70" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">p2 / p3 / p4</text>
-<text x="487" y="87" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">自托管服务端，实验性质</text>
+<text x="487" y="70" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">p2 / p3 / p4</text>
+<text x="487" y="87" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">自托管服务端，实验性质</text>
 <line x1="340" y1="112" x2="340" y2="134" stroke="#7d8f98" stroke-width="1.5" marker-end="url(#ar1)"/>
 <rect x="40" y="140" width="600" height="88" rx="14" fill="#eef4f6" stroke="#8fb3bd" stroke-width="0.5"/>
-<text x="56" y="160" font-family="var(--font-sans)" font-size="12" fill="#4a6b76">运行时层</text>
+<text x="56" y="160" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#4a6b76">运行时层</text>
 <rect x="56" y="170" width="274" height="44" rx="7" fill="#d3e5e9" stroke="#37738a" stroke-width="0.5"/>
-<text x="193" y="186" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-agent-core</text>
-<text x="193" y="203" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">循环、工具、事件流</text>
+<text x="193" y="186" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-agent-core</text>
+<text x="193" y="203" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">循环、工具、事件流</text>
 <rect x="350" y="170" width="274" height="44" rx="7" fill="#d3e5e9" stroke="#37738a" stroke-width="0.5"/>
-<text x="487" y="186" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-durable</text>
-<text x="487" y="203" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">先落盘再输出，可续跑</text>
+<text x="487" y="186" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-durable</text>
+<text x="487" y="203" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">先落盘再输出，可续跑</text>
 <line x1="340" y1="228" x2="340" y2="250" stroke="#7d8f98" stroke-width="1.5" marker-end="url(#ar1)"/>
 <rect x="40" y="256" width="600" height="88" rx="14" fill="#eef4f6" stroke="#8fb3bd" stroke-width="0.5"/>
-<text x="56" y="276" font-family="var(--font-sans)" font-size="12" fill="#4a6b76">能力接入层</text>
+<text x="56" y="276" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#4a6b76">能力接入层</text>
 <rect x="56" y="286" width="133" height="44" rx="7" fill="#d3e5e9" stroke="#37738a" stroke-width="0.5"/>
-<text x="122" y="302" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-ai</text>
-<text x="122" y="319" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">模型统一接口</text>
+<text x="122" y="302" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-ai</text>
+<text x="122" y="319" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">模型统一接口</text>
 <rect x="201" y="286" width="133" height="44" rx="7" fill="#d3e5e9" stroke="#37738a" stroke-width="0.5"/>
-<text x="267" y="302" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-mcp</text>
-<text x="267" y="319" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">外部工具协议</text>
+<text x="267" y="302" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-mcp</text>
+<text x="267" y="319" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">外部工具协议</text>
 <rect x="346" y="286" width="133" height="44" rx="7" fill="#d3e5e9" stroke="#37738a" stroke-width="0.5"/>
-<text x="412" y="302" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-codemode</text>
-<text x="412" y="319" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">脚本沙箱</text>
+<text x="412" y="302" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-codemode</text>
+<text x="412" y="319" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">脚本沙箱</text>
 <rect x="491" y="286" width="133" height="44" rx="7" fill="#d3e5e9" stroke="#37738a" stroke-width="0.5"/>
-<text x="557" y="302" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-env</text>
-<text x="557" y="319" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">远程执行</text>
+<text x="557" y="302" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-env</text>
+<text x="557" y="319" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">远程执行</text>
 <line x1="340" y1="344" x2="340" y2="366" stroke="#7d8f98" stroke-width="1.5" marker-end="url(#ar1)"/>
 <rect x="40" y="372" width="600" height="88" rx="14" fill="#eef4f6" stroke="#8fb3bd" stroke-width="0.5"/>
-<text x="56" y="392" font-family="var(--font-sans)" font-size="12" fill="#4a6b76">基础设施层（无内部依赖）</text>
+<text x="56" y="392" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#4a6b76">基础设施层（无内部依赖）</text>
 <rect x="56" y="402" width="133" height="44" rx="7" fill="#d3e5e9" stroke="#37738a" stroke-width="0.5"/>
-<text x="122" y="418" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-schema</text>
-<text x="122" y="435" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">参数校验</text>
+<text x="122" y="418" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-schema</text>
+<text x="122" y="435" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">参数校验</text>
 <rect x="201" y="402" width="133" height="44" rx="7" fill="#d3e5e9" stroke="#37738a" stroke-width="0.5"/>
-<text x="267" y="418" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-telemetry</text>
-<text x="267" y="435" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">遥测契约</text>
+<text x="267" y="418" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-telemetry</text>
+<text x="267" y="435" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">遥测契约</text>
 <rect x="346" y="402" width="133" height="44" rx="7" fill="#d3e5e9" stroke="#37738a" stroke-width="0.5"/>
-<text x="412" y="418" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-tui</text>
-<text x="412" y="435" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">终端渲染</text>
+<text x="412" y="418" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">pi-tui</text>
+<text x="412" y="435" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">终端渲染</text>
 <rect x="491" y="402" width="133" height="44" rx="7" fill="#d3e5e9" stroke="#37738a" stroke-width="0.5"/>
-<text x="557" y="418" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">chord</text>
-<text x="557" y="435" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">跨进程对象</text>
+<text x="557" y="418" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">chord</text>
+<text x="557" y="435" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">跨进程对象</text>
 </svg>
 <figcaption>图 1　Pi 的四层结构。箭头指向被依赖方，同层之间互不依赖。</figcaption>
 </figure>
@@ -147,22 +147,22 @@ Pi 的选择是把它们拆成互相不认识的包，只留两个公共底座�
 </marker>
 </defs>
 <rect x="40" y="46" width="132" height="58" rx="7" fill="#e3eef1" stroke="#37738a" stroke-width="0.5"/>
-<text x="106" y="67" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">组装请求</text>
-<text x="106" y="86" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">提示＋分支历史</text>
+<text x="106" y="67" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">组装请求</text>
+<text x="106" y="86" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">提示＋分支历史</text>
 <line x1="172" y1="75" x2="196" y2="75" stroke="#7d8f98" stroke-width="1.5" marker-end="url(#ar2)"/>
 <rect x="196" y="46" width="132" height="58" rx="7" fill="#e3eef1" stroke="#37738a" stroke-width="0.5"/>
-<text x="262" y="67" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">模型响应</text>
-<text x="262" y="86" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">文本＋工具调用</text>
+<text x="262" y="67" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">模型响应</text>
+<text x="262" y="86" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">文本＋工具调用</text>
 <line x1="328" y1="75" x2="352" y2="75" stroke="#7d8f98" stroke-width="1.5" marker-end="url(#ar2)"/>
 <rect x="352" y="46" width="132" height="58" rx="7" fill="#e3eef1" stroke="#37738a" stroke-width="0.5"/>
-<text x="418" y="67" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">执行工具</text>
-<text x="418" y="86" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">默认并行</text>
+<text x="418" y="67" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">执行工具</text>
+<text x="418" y="86" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">默认并行</text>
 <line x1="484" y1="75" x2="508" y2="75" stroke="#7d8f98" stroke-width="1.5" marker-end="url(#ar2)"/>
 <rect x="508" y="46" width="132" height="58" rx="7" fill="#e3eef1" stroke="#37738a" stroke-width="0.5"/>
-<text x="574" y="67" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">写入会话</text>
-<text x="574" y="86" font-family="var(--font-sans)" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">树上一个节点</text>
+<text x="574" y="67" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="13" font-weight="500" fill="#1d4551" text-anchor="middle" dominant-baseline="central">写入会话</text>
+<text x="574" y="86" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#37738a" text-anchor="middle" dominant-baseline="central">树上一个节点</text>
 <path d="M574 104 V146 H106 V110" fill="none" stroke="#7d8f98" stroke-width="1.5" marker-end="url(#ar2)"/>
-<text x="340" y="166" font-family="var(--font-sans)" font-size="12" fill="#5a6b73" text-anchor="middle" dominant-baseline="central">有工具结果、插话或排队消息时进入下一轮，否则结束</text>
+<text x="340" y="166" font-family="-apple-system, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="12" fill="#5a6b73" text-anchor="middle" dominant-baseline="central">有工具结果、插话或排队消息时进入下一轮，否则结束</text>
 </svg>
 <figcaption>图 2　一个 turn 的四个阶段。循环的退出条件只有两种：模型不再调工具，且没有新消息进来。</figcaption>
 </figure>
