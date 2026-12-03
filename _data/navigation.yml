@@ -20,8 +20,8 @@ main:
   - title: "Books"
     url: /books/
         
-  - title: "Blog Posts"
-    url: /year-archive/
+  - title: "Memo"
+    url: /memo/
     
   - title: "Presentation"
     url: /presentation/
