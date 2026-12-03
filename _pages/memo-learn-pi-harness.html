@@ -19,7 +19,7 @@ memo_learn: true
 
 <h2 class="ml-section-title">阅读路线</h2>
 
-<p class="ml-intro">前五篇是机制线，按顺序读最省力：先看全景，再看"记忆"（会话与压缩）、"手脚"（工具）、"改装"（扩展）、"对外"（模型与成本）。第六篇是应用线，把前面所有机制拼成一个能上线的领域系统，可以独立阅读，但读完前五篇会更顺。</p>
+<p class="ml-intro">前五篇是机制线，按顺序读最省力：先看全景，再看"记忆"（会话与压缩）、"手脚"（工具）、"改装"（扩展）、"对外"（模型与成本）。第六篇是应用线，把前面所有机制拼成一个能上线的领域系统，可以独立阅读，但读完前五篇会更顺。最后两篇是工程线：07 讲服务端化之后架构怎么变，08 讲怎么证明它真的能用。</p>
 
 <h2 class="ml-section-title">文章</h2>
 
@@ -79,26 +79,54 @@ memo_learn: true
     <div class="ml-item__meta">2026-12-03 · 约 20 分钟 · 应用与落地</div>
   </li>
 
-</ul>
-
-<h2 class="ml-section-title">后续计划</h2>
-
-<ul class="ml-list">
-  <li class="ml-item ml-item--pending">
+  <li class="ml-item">
     <div class="ml-item__head">
       <span class="ml-item__num">07</span>
-      <h3>durable：崩溃恢复与多会话服务端</h3>
+      <h3><a href="/memo/learn/pi-harness/durable-runtime/">durable：崩溃恢复与多会话服务端</a></h3>
     </div>
-    <p>把"先落盘再输出"讲透：事务提交、未完成请求的重试语义、每会话一个 worker，以及与 CLI 路线的取舍对比。</p>
-    <div class="ml-item__meta">计划中</div>
+    <p>从"先落盘再展示"这一条承诺出发，拆开 Pi 的第二条路线：提交协议与持久化回执、五种存储后端怎么选、<code>resume</code> 到底恢复什么、幂等提交、任务与睡眠的 phase 重跑规则、可驱逐宿主上的唤醒，以及什么时候你才真的需要它。</p>
+    <div class="ml-item__meta">2026-12-03 · 约 18 分钟 · 服务端化</div>
   </li>
-  <li class="ml-item ml-item--pending">
+
+  <li class="ml-item">
     <div class="ml-item__head">
       <span class="ml-item__num">08</span>
-      <h3>把评估做成流水线</h3>
+      <h3><a href="/memo/learn/pi-harness/evaluation/">把评估做成流水线</a></h3>
     </div>
-    <p>用 faux 假供应商和 evals 包搭一套可重复的场景回归：场景集怎么建、指标怎么定、失败怎么定位到工具还是提示词。</p>
-    <div class="ml-item__meta">计划中</div>
+    <p>用 faux 假供应商把模型变成一段剧本做确定性回归，用场景集把领域规则变成可执行断言，再用真模型配对对照测出改动的净收益。附失败定位表和三层 CI 策略。</p>
+    <div class="ml-item__meta">2026-12-03 · 约 20 分钟 · 验证与回归</div>
+  </li>
+
+</ul>
+
+<h2 class="ml-section-title">读完之后</h2>
+
+<p class="ml-intro">八篇覆盖了"它怎么工作"和"你怎么知道它工作得对不对"。剩下的事只能在自己的仓库里做，按这个顺序推进阻力最小：</p>
+
+<ul class="ml-list">
+  <li class="ml-item">
+    <div class="ml-item__head">
+      <h3>第一步：写第一个剧本场景</h3>
+    </div>
+    <p>不用等系统做完。挑一个你已经手工验证过的最简单流程，用 faux 把模型输出写死，断言"工具被调用了、参数对了"。跑绿之后，你就有了一套能挡住 80% 回归的骨架。</p>
+  </li>
+  <li class="ml-item">
+    <div class="ml-item__head">
+      <h3>第二步：把工具面砍到五个以内</h3>
+    </div>
+    <p>领域 agent 最常见的失败不是工具太少，是工具太多导致选错。每个工具都要能回答"它不能被已有工具组合出来吗"。</p>
+  </li>
+  <li class="ml-item">
+    <div class="ml-item__head">
+      <h3>第三步：把安全约束从提示词搬进代码</h3>
+    </div>
+    <p>任何靠提示词保证的约束都不算约束。不可逆动作要用 <code>tool_call</code> 事件拦住，而不是在系统提示里写"请不要"。</p>
+  </li>
+  <li class="ml-item">
+    <div class="ml-item__head">
+      <h3>第四步：每出一条线上问题，补一个回归场景</h3>
+    </div>
+    <p>这条纪律比任何覆盖率指标都值钱。坚持三个月，你对系统的把握会超过读十篇文章。</p>
   </li>
 </ul>
 
