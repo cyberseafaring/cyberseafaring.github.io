@@ -1,0 +1,1518 @@
+{
+  "updated": "2026-12-04",
+  "source_ref": "64456b78934851b252b7834392ecd666f306c33a",
+  "articles": [
+    {
+      "id": "what-is-pi",
+      "number": "01",
+      "title": "深入浅出认识 Pi",
+      "group": "机制基础",
+      "summary": "从模型请求、工具执行、事件流与会话树理解 harness。",
+      "minutes": 18,
+      "url": "/memo/learn/pi-harness/what-is-pi/",
+      "related": [
+        "sessions-and-context",
+        "tools",
+        "sdk-integration"
+      ],
+      "sources": [
+        "packages/agent/README.md",
+        "packages/coding-agent/docs/sdk.md"
+      ]
+    },
+    {
+      "id": "sessions-and-context",
+      "number": "02",
+      "title": "会话、上下文与压缩",
+      "group": "机制基础",
+      "summary": "理解活动分支、上下文投影、压缩和领域事实的保留边界。",
+      "minutes": 20,
+      "url": "/memo/learn/pi-harness/sessions-and-context/",
+      "related": [
+        "what-is-pi",
+        "durable-runtime",
+        "simulation-tutor"
+      ],
+      "sources": [
+        "packages/coding-agent/docs/session-format.md",
+        "packages/coding-agent/docs/compaction.md"
+      ]
+    },
+    {
+      "id": "tools",
+      "number": "03",
+      "title": "工具系统：执行、契约与错误恢复",
+      "group": "机制基础",
+      "summary": "从工具参数、结果、并行和取消机制走到可验证的业务接口。",
+      "minutes": 20,
+      "url": "/memo/learn/pi-harness/tools/",
+      "related": [
+        "extensions",
+        "domain-agents",
+        "evaluation"
+      ],
+      "sources": [
+        "packages/coding-agent/src/core/tools/index.ts",
+        "packages/agent/README.md"
+      ]
+    },
+    {
+      "id": "extensions",
+      "number": "04",
+      "title": "扩展、技能与包：把 Pi 改成你的工具",
+      "group": "机制基础",
+      "summary": "选择定制层次，并把可重用能力放到正确的生命周期。",
+      "minutes": 21,
+      "url": "/memo/learn/pi-harness/extensions/",
+      "related": [
+        "tools",
+        "sdk-integration",
+        "simulation-tutor"
+      ],
+      "sources": [
+        "packages/coding-agent/docs/extensions.md",
+        "packages/coding-agent/docs/skills.md",
+        "packages/coding-agent/docs/packages.md"
+      ]
+    },
+    {
+      "id": "models-and-cost",
+      "number": "05",
+      "title": "模型接入、成本与可靠性",
+      "group": "机制基础",
+      "summary": "区分 provider 与协议，核对认证、缓存、重试和成本边界。",
+      "minutes": 19,
+      "url": "/memo/learn/pi-harness/models-and-cost/",
+      "related": [
+        "local-models",
+        "sessions-and-context",
+        "evaluation"
+      ],
+      "sources": [
+        "packages/coding-agent/docs/models.md",
+        "packages/coding-agent/docs/models-configuration.md"
+      ]
+    },
+    {
+      "id": "domain-agents",
+      "number": "06",
+      "title": "领域智能体实战：航道监管与辅助航行",
+      "group": "领域应用",
+      "summary": "把感知、规则证据、建议与执行权限组织成可追溯的系统。",
+      "minutes": 24,
+      "url": "/memo/learn/pi-harness/domain-agents/",
+      "related": [
+        "tools",
+        "simulation-tutor",
+        "evaluation"
+      ],
+      "sources": [
+        "packages/coding-agent/docs/extensions.md",
+        "packages/coding-agent/docs/security.md"
+      ]
+    },
+    {
+      "id": "durable-runtime",
+      "number": "07",
+      "title": "durable：崩溃恢复与多会话服务端",
+      "group": "工程验证",
+      "summary": "区分历史恢复、任务重放与外部副作用，设计恢复实验。",
+      "minutes": 22,
+      "url": "/memo/learn/pi-harness/durable-runtime/",
+      "related": [
+        "sessions-and-context",
+        "sdk-integration",
+        "evaluation"
+      ],
+      "sources": [
+        "packages/durable/README.md"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "number": "08",
+      "title": "把评估做成流水线",
+      "group": "工程验证",
+      "summary": "用确定性回归、业务场景与真模型配对实验定位失败来源。",
+      "minutes": 24,
+      "url": "/memo/learn/pi-harness/evaluation/",
+      "related": [
+        "tools",
+        "local-models",
+        "simulation-tutor"
+      ],
+      "sources": [
+        "packages/ai/README.md",
+        "packages/agent/README.md"
+      ]
+    },
+    {
+      "id": "sdk-integration",
+      "number": "09",
+      "title": "SDK 与 RPC：把 Pi 嵌入自己的应用",
+      "group": "动手实践",
+      "summary": "从接入方式、流式事件、并发和取消开始，完成一个最小宿主。",
+      "minutes": 18,
+      "url": "/memo/learn/pi-harness/sdk-integration/",
+      "related": [
+        "what-is-pi",
+        "extensions",
+        "simulation-tutor"
+      ],
+      "sources": [
+        "packages/coding-agent/docs/sdk.md",
+        "packages/coding-agent/docs/cli-integration.md",
+        "packages/coding-agent/docs/rpc.md"
+      ]
+    },
+    {
+      "id": "local-models",
+      "number": "10",
+      "title": "本地模型接入与性能诊断",
+      "group": "动手实践",
+      "summary": "连接兼容接口，验证工具调用，并测量端到端延迟和上下文成本。",
+      "minutes": 18,
+      "url": "/memo/learn/pi-harness/local-models/",
+      "related": [
+        "models-and-cost",
+        "tools",
+        "evaluation"
+      ],
+      "sources": [
+        "packages/coding-agent/docs/models.md",
+        "packages/coding-agent/docs/models-configuration.md"
+      ]
+    },
+    {
+      "id": "simulation-tutor",
+      "number": "11",
+      "title": "船舶仿真助教：从状态快照到学习评估",
+      "group": "动手实践",
+      "summary": "将 Godot 场景、证据检索、教学交互和轨迹评估接成一个闭环。",
+      "minutes": 22,
+      "url": "/memo/learn/pi-harness/simulation-tutor/",
+      "related": [
+        "domain-agents",
+        "sdk-integration",
+        "evaluation"
+      ],
+      "sources": [
+        "packages/coding-agent/docs/sdk.md",
+        "packages/coding-agent/docs/extensions.md"
+      ]
+    },
+    {
+      "id": "agent-loop-source",
+      "number": "12",
+      "title": "Agent 循环源码：状态、事件与控制权",
+      "group": "深入开发",
+      "summary": "追踪请求准备、流式归约、工具调度和继续决策的源码路径。",
+      "minutes": 25,
+      "url": "/memo/learn/pi-harness/agent-loop-source/",
+      "related": [
+        "what-is-pi",
+        "sdk-integration",
+        "tools"
+      ],
+      "sources": [
+        "packages/agent/src/agent-loop.ts",
+        "packages/agent/src/agent.ts",
+        "packages/coding-agent/src/core/sdk.ts"
+      ]
+    },
+    {
+      "id": "extension-workshop",
+      "number": "13",
+      "title": "完整领域扩展：快照校验、CPA 与回归测试",
+      "group": "深入开发",
+      "summary": "编写纯计算内核与 Pi 适配层，处理同一时刻、取消和异常输入。",
+      "minutes": 25,
+      "url": "/memo/learn/pi-harness/extension-workshop/",
+      "related": [
+        "tools",
+        "extensions",
+        "evaluation"
+      ],
+      "sources": [
+        "packages/coding-agent/docs/extensions.md",
+        "packages/coding-agent/src/core/tools/index.ts"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "article-what-is-pi",
+      "label": "01 深入浅出认识 Pi",
+      "group": "机制基础",
+      "kind": "article",
+      "description": "从模型请求、工具执行、事件流与会话树理解 harness。",
+      "url": "/memo/learn/pi-harness/what-is-pi/",
+      "article": "what-is-pi"
+    },
+    {
+      "id": "article-sessions-and-context",
+      "label": "02 会话、上下文与压缩",
+      "group": "机制基础",
+      "kind": "article",
+      "description": "理解活动分支、上下文投影、压缩和领域事实的保留边界。",
+      "url": "/memo/learn/pi-harness/sessions-and-context/",
+      "article": "sessions-and-context"
+    },
+    {
+      "id": "article-tools",
+      "label": "03 工具系统",
+      "group": "机制基础",
+      "kind": "article",
+      "description": "从工具参数、结果、并行和取消机制走到可验证的业务接口。",
+      "url": "/memo/learn/pi-harness/tools/",
+      "article": "tools"
+    },
+    {
+      "id": "article-extensions",
+      "label": "04 扩展、技能与包",
+      "group": "机制基础",
+      "kind": "article",
+      "description": "选择定制层次，并把可重用能力放到正确的生命周期。",
+      "url": "/memo/learn/pi-harness/extensions/",
+      "article": "extensions"
+    },
+    {
+      "id": "article-models-and-cost",
+      "label": "05 模型接入、成本与可靠性",
+      "group": "机制基础",
+      "kind": "article",
+      "description": "区分 provider 与协议，核对认证、缓存、重试和成本边界。",
+      "url": "/memo/learn/pi-harness/models-and-cost/",
+      "article": "models-and-cost"
+    },
+    {
+      "id": "article-domain-agents",
+      "label": "06 领域智能体实战",
+      "group": "领域应用",
+      "kind": "article",
+      "description": "把感知、规则证据、建议与执行权限组织成可追溯的系统。",
+      "url": "/memo/learn/pi-harness/domain-agents/",
+      "article": "domain-agents"
+    },
+    {
+      "id": "article-durable-runtime",
+      "label": "07 durable",
+      "group": "工程验证",
+      "kind": "article",
+      "description": "区分历史恢复、任务重放与外部副作用，设计恢复实验。",
+      "url": "/memo/learn/pi-harness/durable-runtime/",
+      "article": "durable-runtime"
+    },
+    {
+      "id": "article-evaluation",
+      "label": "08 把评估做成流水线",
+      "group": "工程验证",
+      "kind": "article",
+      "description": "用确定性回归、业务场景与真模型配对实验定位失败来源。",
+      "url": "/memo/learn/pi-harness/evaluation/",
+      "article": "evaluation"
+    },
+    {
+      "id": "article-sdk-integration",
+      "label": "09 SDK 与 RPC",
+      "group": "动手实践",
+      "kind": "article",
+      "description": "从接入方式、流式事件、并发和取消开始，完成一个最小宿主。",
+      "url": "/memo/learn/pi-harness/sdk-integration/",
+      "article": "sdk-integration"
+    },
+    {
+      "id": "article-local-models",
+      "label": "10 本地模型接入与性能诊断",
+      "group": "动手实践",
+      "kind": "article",
+      "description": "连接兼容接口，验证工具调用，并测量端到端延迟和上下文成本。",
+      "url": "/memo/learn/pi-harness/local-models/",
+      "article": "local-models"
+    },
+    {
+      "id": "article-simulation-tutor",
+      "label": "11 船舶仿真助教",
+      "group": "动手实践",
+      "kind": "article",
+      "description": "将 Godot 场景、证据检索、教学交互和轨迹评估接成一个闭环。",
+      "url": "/memo/learn/pi-harness/simulation-tutor/",
+      "article": "simulation-tutor"
+    },
+    {
+      "id": "article-agent-loop-source",
+      "label": "12 Agent 循环源码",
+      "group": "深入开发",
+      "kind": "article",
+      "description": "追踪请求准备、流式归约、工具调度和继续决策的源码路径。",
+      "url": "/memo/learn/pi-harness/agent-loop-source/",
+      "article": "agent-loop-source"
+    },
+    {
+      "id": "article-extension-workshop",
+      "label": "13 完整领域扩展",
+      "group": "深入开发",
+      "kind": "article",
+      "description": "编写纯计算内核与 Pi 适配层，处理同一时刻、取消和异常输入。",
+      "url": "/memo/learn/pi-harness/extension-workshop/",
+      "article": "extension-workshop"
+    },
+    {
+      "id": "harness",
+      "label": "Harness",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "组织模型、工具、上下文和执行过程的宿主逻辑。",
+      "url": "/memo/learn/pi-harness/what-is-pi/#problem",
+      "article": "what-is-pi"
+    },
+    {
+      "id": "agent-loop",
+      "label": "Agent 循环",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "一轮模型输出工具调用后，执行工具并将结果交回模型。",
+      "url": "/memo/learn/pi-harness/what-is-pi/#loop",
+      "article": "what-is-pi"
+    },
+    {
+      "id": "pi-ai",
+      "label": "pi-ai",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "统一模型访问；接入协议与模型能力仍需分别核对。",
+      "url": "/memo/learn/pi-harness/models-and-cost/#two-axes",
+      "article": "models-and-cost"
+    },
+    {
+      "id": "agent-core",
+      "label": "agent-core",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "负责低层循环、工具执行与状态事件。",
+      "url": "/memo/learn/pi-harness/what-is-pi/#layers",
+      "article": "what-is-pi"
+    },
+    {
+      "id": "session-tree",
+      "label": "会话树",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "条目通过父子关系组织，当前叶节点决定活动路径。",
+      "url": "/memo/learn/pi-harness/sessions-and-context/#practice",
+      "article": "sessions-and-context"
+    },
+    {
+      "id": "projection",
+      "label": "上下文投影",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "由活动分支与压缩边界构造下一次模型输入。",
+      "url": "/memo/learn/pi-harness/sessions-and-context/#practice",
+      "article": "sessions-and-context"
+    },
+    {
+      "id": "compaction",
+      "label": "压缩摘要",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "用摘要替代较早内容，需要保留事实来源与待办。",
+      "url": "/memo/learn/pi-harness/sessions-and-context/#practice",
+      "article": "sessions-and-context"
+    },
+    {
+      "id": "branch",
+      "label": "分支推演",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "比较不同方案时保存共同起点，并明确外部状态。",
+      "url": "/memo/learn/pi-harness/sessions-and-context/#practice",
+      "article": "sessions-and-context"
+    },
+    {
+      "id": "context-budget",
+      "label": "上下文预算",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "系统提示、历史、工具、检索证据与输出共同占用窗口。",
+      "url": "/memo/learn/pi-harness/local-models/#budget",
+      "article": "local-models"
+    },
+    {
+      "id": "tool-schema",
+      "label": "工具参数契约",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "用 JSON Schema 约束参数形状，执行层再验证业务条件。",
+      "url": "/memo/learn/pi-harness/tools/#practice",
+      "article": "tools"
+    },
+    {
+      "id": "tool-result",
+      "label": "结构化结果",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "结果同时携带单位、时刻、数据质量和错误类型。",
+      "url": "/memo/learn/pi-harness/tools/#practice",
+      "article": "tools"
+    },
+    {
+      "id": "cancellation",
+      "label": "取消与超时",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "将取消信号传到真正执行工作的 IO，并清理资源。",
+      "url": "/memo/learn/pi-harness/sdk-integration/#lifecycle",
+      "article": "sdk-integration"
+    },
+    {
+      "id": "parallel",
+      "label": "并行与排队",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "独立读取可并行；共享可变状态需要串行或版本控制。",
+      "url": "/memo/learn/pi-harness/tools/#practice",
+      "article": "tools"
+    },
+    {
+      "id": "extensions-api",
+      "label": "扩展事件",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "在生命周期、工具调用和资源发现等时机介入行为。",
+      "url": "/memo/learn/pi-harness/extensions/#practice",
+      "article": "extensions"
+    },
+    {
+      "id": "skills",
+      "label": "Skills",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "描述何时使用、执行步骤与参考资料的任务知识。",
+      "url": "/memo/learn/pi-harness/extensions/#skill",
+      "article": "extensions"
+    },
+    {
+      "id": "templates",
+      "label": "提示模板",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "将重复输入组织成可复用的提示入口。",
+      "url": "/memo/learn/pi-harness/extensions/#template",
+      "article": "extensions"
+    },
+    {
+      "id": "packages",
+      "label": "Pi 包",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "将扩展、技能等资源以版本化方式分发。",
+      "url": "/memo/learn/pi-harness/extensions/#package",
+      "article": "extensions"
+    },
+    {
+      "id": "mcp",
+      "label": "MCP",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "连接外部工具的协议边界，宿主仍须配置暴露范围。",
+      "url": "/memo/learn/pi-harness/domain-agents/#orchestrate",
+      "article": "domain-agents"
+    },
+    {
+      "id": "codemode",
+      "label": "Codemode",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "用代码组织多个能力调用，需明确执行范围和资源限额。",
+      "url": "/memo/learn/pi-harness/domain-agents/#orchestrate",
+      "article": "domain-agents"
+    },
+    {
+      "id": "provider",
+      "label": "Provider",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "定义服务来源、认证与模型目录。",
+      "url": "/memo/learn/pi-harness/models-and-cost/#two-axes",
+      "article": "models-and-cost"
+    },
+    {
+      "id": "api-protocol",
+      "label": "模型协议",
+      "group": "机制基础",
+      "kind": "concept",
+      "description": "定义请求、工具调用和流式响应如何编码。",
+      "url": "/memo/learn/pi-harness/models-and-cost/#two-axes",
+      "article": "models-and-cost"
+    },
+    {
+      "id": "auth",
+      "label": "认证来源",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "运行时覆盖、凭证文件、模型配置和环境凭证有优先次序。",
+      "url": "/memo/learn/pi-harness/models-and-cost/#practice",
+      "article": "models-and-cost"
+    },
+    {
+      "id": "cache",
+      "label": "提示缓存",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "降低可复用输入的处理成本；实际命中由服务端决定。",
+      "url": "/memo/learn/pi-harness/models-and-cost/#cache",
+      "article": "models-and-cost"
+    },
+    {
+      "id": "retry",
+      "label": "重试与退避",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "只对可恢复错误重试，避免放大流量和重复副作用。",
+      "url": "/memo/learn/pi-harness/models-and-cost/#practice",
+      "article": "models-and-cost"
+    },
+    {
+      "id": "sdk",
+      "label": "TypeScript SDK",
+      "group": "动手实践",
+      "kind": "concept",
+      "description": "在 Node.js 或 Bun 宿主内嵌入 AgentSession。",
+      "url": "/memo/learn/pi-harness/sdk-integration/#sdk",
+      "article": "sdk-integration"
+    },
+    {
+      "id": "rpc",
+      "label": "RPC / JSONL",
+      "group": "动手实践",
+      "kind": "concept",
+      "description": "通过长驻子进程的行分隔 JSON 交换命令与事件。",
+      "url": "/memo/learn/pi-harness/sdk-integration/#transport",
+      "article": "sdk-integration"
+    },
+    {
+      "id": "stream",
+      "label": "流式事件",
+      "group": "动手实践",
+      "kind": "concept",
+      "description": "增量用于展示，完成消息用于对账。",
+      "url": "/memo/learn/pi-harness/sdk-integration/#events",
+      "article": "sdk-integration"
+    },
+    {
+      "id": "settled",
+      "label": "agent_settled",
+      "group": "动手实践",
+      "kind": "concept",
+      "description": "标记本轮自动恢复与排队工作均已结束。",
+      "url": "/memo/learn/pi-harness/sdk-integration/#events",
+      "article": "sdk-integration"
+    },
+    {
+      "id": "session-queue",
+      "label": "会话级队列",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "同一会话的输入需要排队或明确 steering/follow-up 语义。",
+      "url": "/memo/learn/pi-harness/sdk-integration/#lifecycle",
+      "article": "sdk-integration"
+    },
+    {
+      "id": "local-endpoint",
+      "label": "本地推理接口",
+      "group": "动手实践",
+      "kind": "concept",
+      "description": "用服务端实际公布的模型 ID 连接 OpenAI 兼容端点。",
+      "url": "/memo/learn/pi-harness/local-models/#connect",
+      "article": "local-models"
+    },
+    {
+      "id": "tool-roundtrip",
+      "label": "工具调用往返",
+      "group": "动手实践",
+      "kind": "concept",
+      "description": "检验模型发起调用、宿主执行、模型使用结果的完整链路。",
+      "url": "/memo/learn/pi-harness/local-models/#roundtrip",
+      "article": "local-models"
+    },
+    {
+      "id": "ttft",
+      "label": "首字延迟",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "从请求或用户输入起点到首个可见 token，需声明计时边界。",
+      "url": "/memo/learn/pi-harness/local-models/#measure",
+      "article": "local-models"
+    },
+    {
+      "id": "kv-cache",
+      "label": "KV cache",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "随上下文与并发变化的推理内存占用。",
+      "url": "/memo/learn/pi-harness/local-models/#budget",
+      "article": "local-models"
+    },
+    {
+      "id": "durable",
+      "label": "Durable runtime",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "为持久化对话与任务恢复提供另一种运行时结构。",
+      "url": "/memo/learn/pi-harness/durable-runtime/#practice",
+      "article": "durable-runtime"
+    },
+    {
+      "id": "commit",
+      "label": "持久化回执",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "将已经可靠提交的记录与仅在内存中的输出区分。",
+      "url": "/memo/learn/pi-harness/durable-runtime/#commit",
+      "article": "durable-runtime"
+    },
+    {
+      "id": "idempotency",
+      "label": "幂等键",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "避免同一业务请求在恢复和重试时重复生效。",
+      "url": "/memo/learn/pi-harness/durable-runtime/#practice",
+      "article": "durable-runtime"
+    },
+    {
+      "id": "replay",
+      "label": "任务重放",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "恢复时重新执行某些步骤，必须核对外部副作用。",
+      "url": "/memo/learn/pi-harness/durable-runtime/#practice",
+      "article": "durable-runtime"
+    },
+    {
+      "id": "faux",
+      "label": "Faux 剧本",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "固定模型响应以验证循环和工具，不代表真实模型能力。",
+      "url": "/memo/learn/pi-harness/evaluation/#faux",
+      "article": "evaluation"
+    },
+    {
+      "id": "scenario-set",
+      "label": "场景集",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "包含输入快照、预期动作、容许误差和失败条件。",
+      "url": "/memo/learn/pi-harness/evaluation/#practice",
+      "article": "evaluation"
+    },
+    {
+      "id": "paired-eval",
+      "label": "配对评估",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "保持场景和预算一致，再比较提示、工具或模型的改动。",
+      "url": "/memo/learn/pi-harness/evaluation/#lift",
+      "article": "evaluation"
+    },
+    {
+      "id": "trace",
+      "label": "执行轨迹",
+      "group": "工程验证",
+      "kind": "concept",
+      "description": "关联请求、模型调用、工具调用与最终结果。",
+      "url": "/memo/learn/pi-harness/evaluation/#practice",
+      "article": "evaluation"
+    },
+    {
+      "id": "evidence",
+      "label": "证据检索",
+      "group": "领域应用",
+      "kind": "concept",
+      "description": "返回可定位的原文、版本和适用范围。",
+      "url": "/memo/learn/pi-harness/simulation-tutor/#evidence",
+      "article": "simulation-tutor"
+    },
+    {
+      "id": "snapshot",
+      "label": "状态快照",
+      "group": "领域应用",
+      "kind": "concept",
+      "description": "同一个仿真时刻的船位、速度、航向与目标状态。",
+      "url": "/memo/learn/pi-harness/simulation-tutor/#snapshot",
+      "article": "simulation-tutor"
+    },
+    {
+      "id": "godot",
+      "label": "Godot 仿真",
+      "group": "领域应用",
+      "kind": "concept",
+      "description": "提供物理环境、操纵输入与学习任务事件。",
+      "url": "/memo/learn/pi-harness/simulation-tutor/#architecture",
+      "article": "simulation-tutor"
+    },
+    {
+      "id": "tutor",
+      "label": "教学交互",
+      "group": "领域应用",
+      "kind": "concept",
+      "description": "围绕学生动作进行提问、解释、提示与复盘。",
+      "url": "/memo/learn/pi-harness/simulation-tutor/#teaching",
+      "article": "simulation-tutor"
+    },
+    {
+      "id": "rubric",
+      "label": "评价量规",
+      "group": "领域应用",
+      "kind": "concept",
+      "description": "将可观测行为映射到明确的学习目标与反馈。",
+      "url": "/memo/learn/pi-harness/simulation-tutor/#rubric",
+      "article": "simulation-tutor"
+    },
+    {
+      "id": "safety-gate",
+      "label": "动作授权",
+      "group": "领域应用",
+      "kind": "concept",
+      "description": "检查主体权限、仿真模式和状态版本，再接受动作。",
+      "url": "/memo/learn/pi-harness/simulation-tutor/#boundary",
+      "article": "simulation-tutor"
+    },
+    {
+      "id": "ais",
+      "label": "AIS / 雷达",
+      "group": "领域应用",
+      "kind": "concept",
+      "description": "给出带采样时刻、质量与坐标定义的感知输入。",
+      "url": "/memo/learn/pi-harness/domain-agents/#practice",
+      "article": "domain-agents"
+    },
+    {
+      "id": "colregs",
+      "label": "规则适用性",
+      "group": "领域应用",
+      "kind": "concept",
+      "description": "结合水域、船舶状态与条件选择规则证据。",
+      "url": "/memo/learn/pi-harness/domain-agents/#practice",
+      "article": "domain-agents"
+    },
+    {
+      "id": "cpa",
+      "label": "CPA / TCPA",
+      "group": "领域应用",
+      "kind": "concept",
+      "description": "在明确运动假设下计算会遇指标，保留单位与有效期。",
+      "url": "/memo/learn/pi-harness/domain-agents/#practice",
+      "article": "domain-agents"
+    },
+    {
+      "id": "simulation-replay",
+      "label": "仿真重放",
+      "group": "领域应用",
+      "kind": "concept",
+      "description": "复用初始场景与事件轨迹对比行为和助教策略。",
+      "url": "/memo/learn/pi-harness/simulation-tutor/#rubric",
+      "article": "simulation-tutor"
+    },
+    {
+      "id": "multilingual",
+      "label": "中日英应答",
+      "group": "领域应用",
+      "kind": "concept",
+      "description": "固定事实与规则来源，再评估不同语言的解释一致性。",
+      "url": "/memo/learn/pi-harness/simulation-tutor/#teaching",
+      "article": "simulation-tutor"
+    },
+    {
+      "id": "prepare-request",
+      "label": "请求前快照",
+      "group": "深入开发",
+      "kind": "concept",
+      "description": "在下一次请求前固定工具集合、模型和上下文视图。",
+      "url": "/memo/learn/pi-harness/agent-loop-source/#prepare",
+      "article": "agent-loop-source"
+    },
+    {
+      "id": "stream-reducer",
+      "label": "流式归约",
+      "group": "深入开发",
+      "kind": "concept",
+      "description": "把提供商增量更新成当前消息，再以完成消息对账。",
+      "url": "/memo/learn/pi-harness/agent-loop-source/#stream",
+      "article": "agent-loop-source"
+    },
+    {
+      "id": "finish-turn",
+      "label": "回合决策",
+      "group": "深入开发",
+      "kind": "concept",
+      "description": "回合结束后决定继续、结束或处理队列。",
+      "url": "/memo/learn/pi-harness/agent-loop-source/#control",
+      "article": "agent-loop-source"
+    },
+    {
+      "id": "tool-scheduler",
+      "label": "工具调度器",
+      "group": "深入开发",
+      "kind": "concept",
+      "description": "区分执行顺序、完成顺序和提交到上下文的顺序。",
+      "url": "/memo/learn/pi-harness/agent-loop-source/#scheduler",
+      "article": "agent-loop-source"
+    },
+    {
+      "id": "pure-kernel",
+      "label": "纯计算内核",
+      "group": "深入开发",
+      "kind": "concept",
+      "description": "将坐标变换与 CPA 计算从模型和扩展 IO 中分离。",
+      "url": "/memo/learn/pi-harness/extension-workshop/#kernel",
+      "article": "extension-workshop"
+    },
+    {
+      "id": "snapshot-version",
+      "label": "快照版本校验",
+      "group": "深入开发",
+      "kind": "concept",
+      "description": "以 snapshotId 绑定整个计算，防止多工具读取不同时刻。",
+      "url": "/memo/learn/pi-harness/extension-workshop/#contract",
+      "article": "extension-workshop"
+    },
+    {
+      "id": "relative-motion",
+      "label": "相对运动",
+      "group": "深入开发",
+      "kind": "concept",
+      "description": "使用统一坐标与时间单位计算接近速度和最近会遇。",
+      "url": "/memo/learn/pi-harness/extension-workshop/#kernel",
+      "article": "extension-workshop"
+    },
+    {
+      "id": "property-tests",
+      "label": "不变量测试",
+      "group": "深入开发",
+      "kind": "concept",
+      "description": "验证交换对称性、静止相对速度和异常输入边界。",
+      "url": "/memo/learn/pi-harness/extension-workshop/#test",
+      "article": "extension-workshop"
+    }
+  ],
+  "edges": [
+    {
+      "source": "article-what-is-pi",
+      "target": "harness",
+      "label": "讲解"
+    },
+    {
+      "source": "article-what-is-pi",
+      "target": "agent-loop",
+      "label": "讲解"
+    },
+    {
+      "source": "article-models-and-cost",
+      "target": "pi-ai",
+      "label": "讲解"
+    },
+    {
+      "source": "article-what-is-pi",
+      "target": "agent-core",
+      "label": "讲解"
+    },
+    {
+      "source": "article-sessions-and-context",
+      "target": "session-tree",
+      "label": "讲解"
+    },
+    {
+      "source": "article-sessions-and-context",
+      "target": "projection",
+      "label": "讲解"
+    },
+    {
+      "source": "article-sessions-and-context",
+      "target": "compaction",
+      "label": "讲解"
+    },
+    {
+      "source": "article-sessions-and-context",
+      "target": "branch",
+      "label": "讲解"
+    },
+    {
+      "source": "article-local-models",
+      "target": "context-budget",
+      "label": "讲解"
+    },
+    {
+      "source": "article-tools",
+      "target": "tool-schema",
+      "label": "讲解"
+    },
+    {
+      "source": "article-tools",
+      "target": "tool-result",
+      "label": "讲解"
+    },
+    {
+      "source": "article-sdk-integration",
+      "target": "cancellation",
+      "label": "讲解"
+    },
+    {
+      "source": "article-tools",
+      "target": "parallel",
+      "label": "讲解"
+    },
+    {
+      "source": "article-extensions",
+      "target": "extensions-api",
+      "label": "讲解"
+    },
+    {
+      "source": "article-extensions",
+      "target": "skills",
+      "label": "讲解"
+    },
+    {
+      "source": "article-extensions",
+      "target": "templates",
+      "label": "讲解"
+    },
+    {
+      "source": "article-extensions",
+      "target": "packages",
+      "label": "讲解"
+    },
+    {
+      "source": "article-domain-agents",
+      "target": "mcp",
+      "label": "讲解"
+    },
+    {
+      "source": "article-domain-agents",
+      "target": "codemode",
+      "label": "讲解"
+    },
+    {
+      "source": "article-models-and-cost",
+      "target": "provider",
+      "label": "讲解"
+    },
+    {
+      "source": "article-models-and-cost",
+      "target": "api-protocol",
+      "label": "讲解"
+    },
+    {
+      "source": "article-models-and-cost",
+      "target": "auth",
+      "label": "讲解"
+    },
+    {
+      "source": "article-models-and-cost",
+      "target": "cache",
+      "label": "讲解"
+    },
+    {
+      "source": "article-models-and-cost",
+      "target": "retry",
+      "label": "讲解"
+    },
+    {
+      "source": "article-sdk-integration",
+      "target": "sdk",
+      "label": "讲解"
+    },
+    {
+      "source": "article-sdk-integration",
+      "target": "rpc",
+      "label": "讲解"
+    },
+    {
+      "source": "article-sdk-integration",
+      "target": "stream",
+      "label": "讲解"
+    },
+    {
+      "source": "article-sdk-integration",
+      "target": "settled",
+      "label": "讲解"
+    },
+    {
+      "source": "article-sdk-integration",
+      "target": "session-queue",
+      "label": "讲解"
+    },
+    {
+      "source": "article-local-models",
+      "target": "local-endpoint",
+      "label": "讲解"
+    },
+    {
+      "source": "article-local-models",
+      "target": "tool-roundtrip",
+      "label": "讲解"
+    },
+    {
+      "source": "article-local-models",
+      "target": "ttft",
+      "label": "讲解"
+    },
+    {
+      "source": "article-local-models",
+      "target": "kv-cache",
+      "label": "讲解"
+    },
+    {
+      "source": "article-durable-runtime",
+      "target": "durable",
+      "label": "讲解"
+    },
+    {
+      "source": "article-durable-runtime",
+      "target": "commit",
+      "label": "讲解"
+    },
+    {
+      "source": "article-durable-runtime",
+      "target": "idempotency",
+      "label": "讲解"
+    },
+    {
+      "source": "article-durable-runtime",
+      "target": "replay",
+      "label": "讲解"
+    },
+    {
+      "source": "article-evaluation",
+      "target": "faux",
+      "label": "讲解"
+    },
+    {
+      "source": "article-evaluation",
+      "target": "scenario-set",
+      "label": "讲解"
+    },
+    {
+      "source": "article-evaluation",
+      "target": "paired-eval",
+      "label": "讲解"
+    },
+    {
+      "source": "article-evaluation",
+      "target": "trace",
+      "label": "讲解"
+    },
+    {
+      "source": "article-simulation-tutor",
+      "target": "evidence",
+      "label": "讲解"
+    },
+    {
+      "source": "article-simulation-tutor",
+      "target": "snapshot",
+      "label": "讲解"
+    },
+    {
+      "source": "article-simulation-tutor",
+      "target": "godot",
+      "label": "讲解"
+    },
+    {
+      "source": "article-simulation-tutor",
+      "target": "tutor",
+      "label": "讲解"
+    },
+    {
+      "source": "article-simulation-tutor",
+      "target": "rubric",
+      "label": "讲解"
+    },
+    {
+      "source": "article-simulation-tutor",
+      "target": "safety-gate",
+      "label": "讲解"
+    },
+    {
+      "source": "article-domain-agents",
+      "target": "ais",
+      "label": "讲解"
+    },
+    {
+      "source": "article-domain-agents",
+      "target": "colregs",
+      "label": "讲解"
+    },
+    {
+      "source": "article-domain-agents",
+      "target": "cpa",
+      "label": "讲解"
+    },
+    {
+      "source": "article-simulation-tutor",
+      "target": "simulation-replay",
+      "label": "讲解"
+    },
+    {
+      "source": "article-simulation-tutor",
+      "target": "multilingual",
+      "label": "讲解"
+    },
+    {
+      "source": "article-agent-loop-source",
+      "target": "prepare-request",
+      "label": "讲解"
+    },
+    {
+      "source": "article-agent-loop-source",
+      "target": "stream-reducer",
+      "label": "讲解"
+    },
+    {
+      "source": "article-agent-loop-source",
+      "target": "finish-turn",
+      "label": "讲解"
+    },
+    {
+      "source": "article-agent-loop-source",
+      "target": "tool-scheduler",
+      "label": "讲解"
+    },
+    {
+      "source": "article-extension-workshop",
+      "target": "pure-kernel",
+      "label": "讲解"
+    },
+    {
+      "source": "article-extension-workshop",
+      "target": "snapshot-version",
+      "label": "讲解"
+    },
+    {
+      "source": "article-extension-workshop",
+      "target": "relative-motion",
+      "label": "讲解"
+    },
+    {
+      "source": "article-extension-workshop",
+      "target": "property-tests",
+      "label": "讲解"
+    },
+    {
+      "source": "harness",
+      "target": "agent-loop",
+      "label": "组织"
+    },
+    {
+      "source": "harness",
+      "target": "session-tree",
+      "label": "记录"
+    },
+    {
+      "source": "agent-loop",
+      "target": "pi-ai",
+      "label": "请求模型"
+    },
+    {
+      "source": "agent-loop",
+      "target": "tool-schema",
+      "label": "调用"
+    },
+    {
+      "source": "agent-core",
+      "target": "agent-loop",
+      "label": "实现"
+    },
+    {
+      "source": "session-tree",
+      "target": "projection",
+      "label": "生成"
+    },
+    {
+      "source": "compaction",
+      "target": "projection",
+      "label": "缩短输入"
+    },
+    {
+      "source": "branch",
+      "target": "session-tree",
+      "label": "改变活动路径"
+    },
+    {
+      "source": "projection",
+      "target": "context-budget",
+      "label": "占用"
+    },
+    {
+      "source": "tool-schema",
+      "target": "tool-result",
+      "label": "约束往返"
+    },
+    {
+      "source": "parallel",
+      "target": "tool-result",
+      "label": "组织输出"
+    },
+    {
+      "source": "tool-result",
+      "target": "trace",
+      "label": "记录"
+    },
+    {
+      "source": "extensions-api",
+      "target": "tool-schema",
+      "label": "注册"
+    },
+    {
+      "source": "skills",
+      "target": "evidence",
+      "label": "引用资料"
+    },
+    {
+      "source": "packages",
+      "target": "extensions-api",
+      "label": "分发"
+    },
+    {
+      "source": "templates",
+      "target": "skills",
+      "label": "组合任务知识"
+    },
+    {
+      "source": "mcp",
+      "target": "tool-schema",
+      "label": "暴露能力"
+    },
+    {
+      "source": "codemode",
+      "target": "mcp",
+      "label": "编排调用"
+    },
+    {
+      "source": "provider",
+      "target": "api-protocol",
+      "label": "选用"
+    },
+    {
+      "source": "auth",
+      "target": "provider",
+      "label": "认证"
+    },
+    {
+      "source": "api-protocol",
+      "target": "local-endpoint",
+      "label": "连接"
+    },
+    {
+      "source": "cache",
+      "target": "context-budget",
+      "label": "复用前缀"
+    },
+    {
+      "source": "retry",
+      "target": "idempotency",
+      "label": "需要"
+    },
+    {
+      "source": "sdk",
+      "target": "agent-core",
+      "label": "封装"
+    },
+    {
+      "source": "sdk",
+      "target": "stream",
+      "label": "订阅"
+    },
+    {
+      "source": "rpc",
+      "target": "stream",
+      "label": "传输"
+    },
+    {
+      "source": "stream",
+      "target": "settled",
+      "label": "以此判定完成"
+    },
+    {
+      "source": "session-queue",
+      "target": "sdk",
+      "label": "协调输入"
+    },
+    {
+      "source": "cancellation",
+      "target": "sdk",
+      "label": "终止运行"
+    },
+    {
+      "source": "local-endpoint",
+      "target": "tool-roundtrip",
+      "label": "必须验证"
+    },
+    {
+      "source": "tool-roundtrip",
+      "target": "tool-result",
+      "label": "回填"
+    },
+    {
+      "source": "ttft",
+      "target": "context-budget",
+      "label": "受其影响"
+    },
+    {
+      "source": "kv-cache",
+      "target": "context-budget",
+      "label": "随其增长"
+    },
+    {
+      "source": "durable",
+      "target": "commit",
+      "label": "等待"
+    },
+    {
+      "source": "durable",
+      "target": "replay",
+      "label": "恢复"
+    },
+    {
+      "source": "replay",
+      "target": "idempotency",
+      "label": "依赖"
+    },
+    {
+      "source": "faux",
+      "target": "scenario-set",
+      "label": "驱动"
+    },
+    {
+      "source": "scenario-set",
+      "target": "paired-eval",
+      "label": "固定输入"
+    },
+    {
+      "source": "trace",
+      "target": "paired-eval",
+      "label": "解释差异"
+    },
+    {
+      "source": "snapshot",
+      "target": "cpa",
+      "label": "提供输入"
+    },
+    {
+      "source": "ais",
+      "target": "snapshot",
+      "label": "构造"
+    },
+    {
+      "source": "godot",
+      "target": "snapshot",
+      "label": "输出"
+    },
+    {
+      "source": "snapshot",
+      "target": "tutor",
+      "label": "提供情境"
+    },
+    {
+      "source": "evidence",
+      "target": "colregs",
+      "label": "支持判断"
+    },
+    {
+      "source": "tutor",
+      "target": "evidence",
+      "label": "检索"
+    },
+    {
+      "source": "tutor",
+      "target": "rubric",
+      "label": "生成反馈"
+    },
+    {
+      "source": "safety-gate",
+      "target": "snapshot",
+      "label": "校验版本"
+    },
+    {
+      "source": "safety-gate",
+      "target": "idempotency",
+      "label": "防止重复"
+    },
+    {
+      "source": "simulation-replay",
+      "target": "paired-eval",
+      "label": "复用场景"
+    },
+    {
+      "source": "rubric",
+      "target": "simulation-replay",
+      "label": "分析行为"
+    },
+    {
+      "source": "multilingual",
+      "target": "tutor",
+      "label": "约束表达"
+    },
+    {
+      "source": "compaction",
+      "target": "evidence",
+      "label": "保留来源"
+    },
+    {
+      "source": "branch",
+      "target": "simulation-replay",
+      "label": "需要恢复场景"
+    },
+    {
+      "source": "cancellation",
+      "target": "retry",
+      "label": "区分终止意图"
+    },
+    {
+      "source": "tool-roundtrip",
+      "target": "faux",
+      "label": "对照机制与模型"
+    },
+    {
+      "source": "prepare-request",
+      "target": "projection",
+      "label": "固定输入"
+    },
+    {
+      "source": "stream-reducer",
+      "target": "stream",
+      "label": "构造事件"
+    },
+    {
+      "source": "finish-turn",
+      "target": "settled",
+      "label": "区分结束层次"
+    },
+    {
+      "source": "tool-scheduler",
+      "target": "parallel",
+      "label": "决定执行"
+    },
+    {
+      "source": "pure-kernel",
+      "target": "relative-motion",
+      "label": "实现"
+    },
+    {
+      "source": "snapshot-version",
+      "target": "snapshot",
+      "label": "校验"
+    },
+    {
+      "source": "property-tests",
+      "target": "pure-kernel",
+      "label": "验证"
+    },
+    {
+      "source": "tool-scheduler",
+      "target": "cancellation",
+      "label": "传递信号"
+    }
+  ]
+}

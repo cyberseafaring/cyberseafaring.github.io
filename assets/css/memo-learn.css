@@ -1,6 +1,71 @@
 /* Styles for the Memo learning section (/memo/learn/). Loaded only on pages
    that set `memo_learn: true` in their front matter. */
 
+.pi-topic-page #main { max-width: 1440px; padding-left: 1.5rem; padding-right: 1.5rem; }
+.pi-topic-page .archive { width: 100%; padding: 0; float: none; margin-right: 0; }
+.ml-eyebrow { font-size: .75rem; letter-spacing: .12em; font-weight: 650; color: #356e83; margin: 0 0 .65rem; }
+.ml-topic-hero { padding: 2.3rem; border: 1px solid #c5d8e4; border-radius: 12px; background: linear-gradient(125deg, #edf6fa, #f4f8fc 60%, #edf6f2); margin-bottom: 2.2rem; }
+.ml-topic-hero h2 { font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.4; border: 0; color: #193e55; margin: 0 0 1rem; }
+.ml-topic-hero > p:not(.ml-eyebrow) { max-width: 46rem; line-height: 1.9; color: #405c6c; }
+.ml-topic-facts { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: .82rem; color: #446778; margin: 1.2rem 0 1.5rem; }
+.ml-topic-facts strong { font-size: 1.3rem; color: #214b62; }
+.ml-primary-link, .page__content a.ml-primary-link { display: inline-block; padding: .6rem .9rem; border-radius: 5px; background: #235e78; color: white; font-size: .85rem; text-decoration: none; margin: .2rem .7rem .2rem 0; }
+.ml-primary-link:hover, .page__content a.ml-primary-link:hover { background: #18475d; color: white; }
+.ml-secondary-link { font-size: .85rem; }
+.ml-route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.ml-route-grid > div { border-top: 3px solid #338093; background: #f5f9fc; padding: 1rem 1.2rem; border-radius: 5px; }
+.ml-route-grid h3 { margin: 0 0 .7rem; font-size: 1rem; color: #20465d; }
+.ml-route-grid p { font-size: .85rem; line-height: 1.8; margin: .4rem 0; }
+.ml-map { border: 1px solid #b6ccd9; border-radius: 12px; background: white; padding: 1.5rem; margin: 2.3rem 0; scroll-margin-top: 1rem; }
+.ml-map-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.ml-map h2 { margin: 0; padding: 0; border: 0; font-size: 1.5rem; color: #183f56; }
+.ml-map > p { font-size: .85rem; color: #476171; line-height: 1.85; margin-top: 1rem; }
+.ml-map-count { font-size: .8rem; color: #4b6676; white-space: nowrap; }
+.ml-map-toolbar { display: flex; gap: .65rem; flex-wrap: wrap; align-items: end; margin: 1.2rem 0; }
+.ml-map-toolbar label { display: grid; gap: .3rem; font-size: .75rem; font-weight: 500; margin: 0; }
+.ml-map-toolbar input, .ml-map-toolbar select { margin: 0; width: auto; min-height: 40px; font-size: 16px; padding: .4rem .7rem; color: #244b60; border: 1px solid #b6cbd6; background-color: #fff; border-radius: 5px; }
+.ml-map-toolbar input { width: 240px; max-width: 100%; }
+.ml-map-toolbar select { padding-right: 1.8rem; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23395b70' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .6rem center; }
+.ml-map button { background: #f4f8fa; color: #264d64; border: 1px solid #bbced9; border-radius: 5px; padding: .5rem .65rem; min-height: 40px; font-size: .8rem; cursor: pointer; }
+.ml-map button:hover { border-color: #37778d; background: #e9f3f7; }
+.ml-map :is(button, input, select, a, summary):focus-visible, .ml-related a:focus-visible { outline: 3px solid #2c80b8; outline-offset: 3px; }
+.ml-map-body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; border: 1px solid #d5e1e8; border-radius: 8px; overflow: hidden; }
+.ml-map-stage { background: #f5f9fc; min-width: 0; position: relative; }
+#pi-map-svg { display: block; width: 100%; height: 640px; cursor: grab; touch-action: none; }
+#pi-map-svg:active { cursor: grabbing; }
+.ml-map-node { cursor: pointer; transition: opacity .15s; }
+.ml-map-node:focus { outline: none; }
+.ml-map-node:focus circle, .ml-map-node.is-selected circle { stroke: #142f44; stroke-width: 3; }
+.ml-map-node:focus text { font-weight: 700; }
+.ml-map-zoom { position: absolute; top: .7rem; right: .7rem; display: flex; gap: .3rem; }
+.ml-map-zoom button { width: 40px; font-size: 1.1rem; background: white; }
+.ml-map-legend { display: flex; flex-wrap: wrap; gap: .6rem; position: absolute; bottom: .65rem; left: .75rem; right: .5rem; font-size: .7rem; color: #325169; pointer-events: none; }
+.ml-dot { background: rgba(255,255,255,.92); padding: .25rem .4rem; border-radius: 4px; }
+.ml-dot::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .3rem; background: #267e91; }
+.ml-dot--engineering::before { background: #7656ab; }.ml-dot--practice::before { background: #b05b2b; }.ml-dot--domain::before { background: #287a56; }
+.ml-dot--advanced::before { background: #a33e68; }
+.ml-map-detail { padding: 1.2rem; overflow: auto; max-height: 640px; border-left: 1px solid #d5e1e8; }
+.ml-map-detail h3 { font-size: 1.05rem; color: #193f55; line-height: 1.6; margin: .5rem 0; }
+.ml-map-detail h4 { font-size: .85rem; margin-top: 1.5rem; }.ml-map-detail p { font-size: .82rem; line-height: 1.8; }
+.ml-map-connections { list-style: none; padding: 0; margin: 0; }.ml-map-connections li { padding: .5rem 0; border-bottom: 1px solid #e3ebf0; }
+.ml-map-connections button { text-align: left; font-size: .8rem; border: 0; padding: .2rem 0; background: transparent; min-height: 32px; }
+.ml-map-connections span { display: block; font-size: .7rem; color: #526e7e; line-height: 1.6; }
+.ml-concept-index { margin-top: 1rem; font-size: .85rem; }.ml-concept-index summary, .ml-sources summary, .ml-practice summary { cursor: pointer; color: #275b73; padding: .5rem 0; }
+.ml-concept-index ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .7rem 1.4rem; padding: 1rem 1.1rem; }
+.ml-concept-index li span { display: block; font-size: .75rem; color: #4c6675; }
+.ml-map.is-expanded { position: fixed; inset: 10px; z-index: 10000; margin: 0; overflow: auto; box-shadow: 0 0 0 15px rgba(17,40,56,.7); }
+.ml-map.is-expanded #pi-map-svg { height: max(450px, calc(100dvh - 295px)); }.ml-map.is-expanded .ml-map-detail { max-height: max(450px, calc(100dvh - 295px)); }
+.ml-related { margin-top: 2.5rem; border-top: 2px solid #c8dce6; padding-top: 1.5rem; }.ml-related h2 { border: 0; margin-top: .5rem; }
+.ml-related-grid { display: grid; gap: .75rem; }.ml-related-card { display: grid; gap: .4rem; border: 1px solid #d5e2e9; border-radius: 6px; background: #f7fafc; padding: 1rem; text-decoration: none !important; }
+.ml-related-card:hover { border-color: #5c99ac; }.ml-related-card strong { font-size: .95rem; color: #245a73; }.ml-related-card span { font-size: .8rem; line-height: 1.7; color: #4b6878; }
+.ml-series-nav { display: grid; gap: .6rem; margin-top: 1.2rem; font-size: .82rem; }.ml-sources { margin-top: 1.3rem; font-size: .8rem; overflow-wrap: anywhere; }
+.ml-practice { border: 1px solid #c7dce6; border-radius: 8px; background: #f6fafc; padding: 1.2rem; margin: 2rem 0; }.ml-practice h3 { color: #234f68; margin-top: .5rem; }.ml-practice p, .ml-practice li { font-size: .9rem; line-height: 1.9; }
+.ml-figure img { display: block; width: 100%; height: auto; border: 1px solid #d1e0e9; border-radius: 8px; }
+@media (min-width: 1500px) { .pi-topic-page .archive { padding-left: 0; } }
+@media (max-width: 900px) { .ml-map-body { grid-template-columns: minmax(0, 1fr); }.ml-map-detail { max-height: 350px; border-left: 0; border-top: 1px solid #d5e1e8; }#pi-map-svg { height: 520px; }.ml-route-grid { grid-template-columns: 1fr; }.ml-map.is-expanded .ml-map-detail { max-height: 260px; } }
+@media (max-width: 600px) { .pi-topic-page #main { padding-left: 1rem; padding-right: 1rem; }.ml-topic-hero { padding: 1.3rem; }.ml-map { padding: .8rem; }.ml-map-toolbar { gap: .5rem; }.ml-map-toolbar label:first-child { width: 100%; }.ml-map-toolbar input { width: 100%; }.ml-concept-index ul { grid-template-columns: 1fr; }#pi-map-svg { height: 410px; }.ml-map.is-expanded { inset: 5px; }.ml-map.is-expanded #pi-map-svg { height: 430px; } }
+@media (prefers-reduced-motion: reduce) { .ml-map-node { transition: none; } }
+
 .ml-crumb {
   font-size: .82rem;
   color: #6b7c85;

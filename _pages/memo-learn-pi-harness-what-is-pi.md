@@ -4,6 +4,8 @@ title: "深入浅出认识 Pi"
 permalink: /memo/learn/pi-harness/what-is-pi/
 author_profile: true
 memo_learn: true
+pi_article: what-is-pi
+modified: 2026-12-04
 date: 2026-12-03
 reading_minutes: 18
 description: "从一个 agent harness 真正要解决的四个问题出发，拆开 Pi 的分层结构、对话循环、会话树和扩展体系，最后给出一条读源码的路线。"
@@ -11,7 +13,7 @@ description: "从一个 agent harness 真正要解决的四个问题出发，拆
 
 <p class="ml-crumb"><a href="/memo/">Memo</a> / <a href="/memo/learn/">学习栏</a> / <a href="/memo/learn/pi-harness/">智能体-Harness（Pi）</a></p>
 
-<p class="ml-lead">第一次打开 Pi 的仓库，很容易被吓到：十几个包、二十多万行代码、几百个测试文件。但把它的结构摊开看，核心其实只有一个循环和一棵树——循环负责"问模型、跑工具"，树负责"记住发生过什么"。其余的一切，都是在给这两件事加可替换的零件。</p>
+<p class="ml-lead">Pi 的仓库包含模型接入、循环、会话和界面等多个部分。但把它的结构摊开看，核心其实只有一个循环和一棵树——循环负责"问模型、跑工具"，树负责"记住发生过什么"。其余的一切，都是在给这两件事加可替换的零件。</p>
 
 <div class="ml-toc">
 <p>本文目录</p>
@@ -265,10 +267,10 @@ await session.prompt("把 tests 目录下失败的用例修好");
 
 如果你只想读一部分，按这个顺序最省力：
 
-1. `packages/agent/src/agent-loop.ts`（约 950 行）——先看循环怎么跑，事件怎么发；
-2. `packages/agent/src/agent.ts`（约 620 行）——再看状态、队列、钩子怎么包在循环外面；
+1. `packages/agent/src/agent-loop.ts`——先看循环怎么跑，事件怎么发；
+2. `packages/agent/src/agent.ts`——再看状态、队列、钩子怎么包在循环外面；
 3. `packages/coding-agent/src/main.ts`——命令行入口，看参数怎么变成运行时；
-4. `packages/coding-agent/src/core/agent-session.ts`（约 4600 行，别一次读完）——四个界面共用的核心，挑 `prompt`、`compact`、`setModel` 几个方法看；
+4. `packages/coding-agent/src/core/agent-session.ts`——四个界面共用的核心，挑 `prompt`、`compact`、`setModel` 几个方法看；
 5. `packages/coding-agent/src/core/session-manager.ts`——树结构怎么落盘；
 6. `packages/coding-agent/src/core/extensions/types.ts`——扩展能干什么，看接口签名最快。
 
@@ -281,3 +283,22 @@ await session.prompt("把 tests 目录下失败的用例修好");
 **不太适合**：想要开箱即用的完整产品的人（Pi 故意不做子智能体、不做计划模式，这些留给你自己装）；需要开箱即用的权限隔离的人（要自己上容器）；完全不想碰代码的人。
 
 <div class="ml-end">本文基于 Pi 仓库 v1.7.0 的源码整理。文中提到的包名、目录和行数以该版本为准；项目迭代较快，读之前建议先看一眼当前版本的 `README.md` 和 `AGENTS.md`。</div>
+
+## 十、把一次问答画成可检查的状态变化 {#practice}
+
+理解 Pi 后，可以用一个具体任务反向检查架构：学生问当前目标是否在接近。宿主先获取任务身份和场景，再把提问交给会话。模型要求读取快照，工具返回带单位与时刻的相对运动信息，模型随后给出解释。这个过程至少跨越对话状态、模型请求状态和业务状态三处边界。
+
+<figure class="ml-figure"><img src="/images/pi-harness/what-is-pi.svg" alt="用户请求进入会话并发送给模型，工具执行后保存条目，再重建下一轮上下文" loading="lazy" width="660" height="590"><figcaption>每个状态都有拥有者；调试从确认事实保存在哪里开始。</figcaption></figure>
+
+| 状态 | 谁维护 | 恢复时从哪里取 |
+|---|---|---|
+| 用户提问与已完成消息 | 会话管理器 | 持久化会话或宿主历史 |
+| 当前流式草稿 | 模型适配与展示层 | 完成消息或重新请求 |
+| 船舶位置与动作 | 仿真或业务服务 | 指定快照和动作日志 |
+| 登录身份与权限 | 应用网关 | 用户与任务映射 |
+
+会话保存了工具返回的某次船位，不表示它会持续更新。后续问题出现时，需要重新取状态，或明确继续讨论的是旧快照。会话树切换了分支，仿真服务也不会因此自动回到过去。
+
+开发练习可以先只实现冻结快照、一个查询工具和最终解释。记录一次请求发出了几次模型调用、执行了几次工具、使用了哪个快照。随后暂停工具或注入错误，检查哪里仍保有可靠状态。
+
+<details class="ml-practice"><summary>自测：Agent 核心循环与完整应用之间还缺什么？</summary><p>应用需要管理用户和会话归属、业务数据、权限、请求队列、工具契约、可观测性和验证。SDK 可以复用已有会话与资源能力；直接使用低层循环时，需要自行承担更多装配。先写出边界表，再选择接入层次。</p></details>

@@ -1,0 +1,17 @@
+{% assign current = site.data.pi_harness.articles | where: "id", page.pi_article | first %}
+{% if current %}
+<aside class="ml-related" aria-label="关联阅读">
+  <p class="ml-eyebrow">继续学习</p><h2>关联阅读</h2>
+  <div class="ml-related-grid">
+  {% for id in current.related %}{% assign related = site.data.pi_harness.articles | where: "id", id | first %}
+    <a class="ml-related-card" href="{{ related.url | relative_url }}"><span>{{ related.group }} · {{ related.minutes }} 分钟</span><strong>{{ related.title }}</strong><span>{{ related.summary }}</span></a>
+  {% endfor %}
+  </div>
+  <details class="ml-sources"><summary>官方文档与源码入口</summary><p>机制说明可与官方文档交叉阅读。扩展内容核对日期：{{ site.data.pi_harness.updated }}。新增接口示例参照下列固定源码版本；示例中的业务服务为教学设计。</p><ul>
+  {% for source in current.sources %}<li><a href="https://github.com/earendil-works/pi/blob/{{ site.data.pi_harness.source_ref }}/{{ source }}">{{ source }}</a></li>{% endfor %}
+  </ul></details>
+  <nav class="ml-series-nav" aria-label="专题顺序导航">
+  {% for item in site.data.pi_harness.articles %}{% if item.id == current.id %}{% unless forloop.first %}{% assign previous_index = forloop.index0 | minus: 1 %}{% assign previous = site.data.pi_harness.articles[previous_index] %}<a href="{{ previous.url | relative_url }}">上一篇：{{ previous.title }}</a>{% endunless %}{% unless forloop.last %}{% assign next_index = forloop.index0 | plus: 1 %}{% assign next = site.data.pi_harness.articles[next_index] %}<a href="{{ next.url | relative_url }}">下一篇：{{ next.title }}</a>{% endunless %}{% endif %}{% endfor %}
+  <a href="{{ '/memo/learn/pi-harness/#knowledge-map' | relative_url }}">返回交互知识图谱</a></nav>
+</aside>
+{% endif %}

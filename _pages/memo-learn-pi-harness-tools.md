@@ -1,11 +1,13 @@
 ---
 layout: single
-title: "工具系统：Pi 的手和脚"
+title: "工具系统：执行、契约与错误恢复"
 permalink: /memo/learn/pi-harness/tools/
 author_profile: true
 memo_learn: true
+pi_article: tools
+modified: 2026-12-04
 date: 2026-12-03
-reading_minutes: 15
+reading_minutes: 20
 description: "八个内置工具的确切语义、截断与限额、同文件写入排队、并行执行与顺序落盘，以及工具如何把自己的说明写进系统提示。"
 ---
 
@@ -198,6 +200,37 @@ afterToolCall: async ({ toolCall, result, isError }) => {
 
 **五、只读优先。** 先做查询类工具，确认模型用得对，再开放写入类。Pi 自己也是这么排序的：读、搜、列在前，写、改、执行在后。
 
-<p class="ml-end">下一篇讲扩展：怎么在不改 Pi 源码的前提下，给它加工具、加命令、改上下文，以及怎么把一套领域能力打包成团队能共用的 Pi 包。</p>
+## 十一、领域工具的关键在契约和恢复语义 {#practice}
 
-<p class="ml-back"><a href="/memo/learn/pi-harness/">← 返回专题</a></p>
+领域工具要同时描述输入形状、执行前提、返回事实和可恢复错误。例如查询 CPA 时，只有目标 ID 还不够：需要明确取哪个快照、用哪种坐标和单位、预测多长时间，并将假设一起返回。
+
+<figure class="ml-figure"><img src="/images/pi-harness/tools.svg" alt="工具调用依次经过结构校验、业务校验、数据读取，再将带状态和单位的结果交给模型" loading="lazy" width="660" height="590"><figcaption>参数形状校验与业务状态校验分别执行。</figcaption></figure>
+
+```json
+{
+  "status": "ok",
+  "snapshotId": "snap-001",
+  "targetId": "t1",
+  "simTimeSec": 100,
+  "dcpaNm": 0.324,
+  "tcpaMin": 2.777,
+  "prediction": "constant_velocity",
+  "horizonSec": 900
+}
+```
+
+这是返回契约的示例，实际计算见完整扩展篇。字段名显式携带单位，快照身份让后续追问可以重新定位。预测结果应注明时域与假设；若最近点已经在过去，需保留带符号时间和对应状态。
+
+| 失败 | 应有语义 | 恢复方式 |
+|---|---|---|
+| 参数缺失 | 明确指出缺少字段 | 模型补齐参数 |
+| 快照过期 | 原结果不再支持当前判断 | 重新查询状态 |
+| 服务临时不可用 | 本次没有得到有效数据 | 按预算退避重试 |
+| 用户取消 | 停止当前工作 | 等待新输入 |
+| 动作已提交但回执丢失 | 生效状态待核对 | 使用动作 ID 查询 |
+
+工具超时与业务失败应保留不同代码。重试预算同时限制次数和总时长；取消不应触发无条件重试。工具返回很长时，可先给聚合结果与原始数据引用，再支持按目标、时间段或字段读取。
+
+还需要测试三个顺序：模型发起顺序、工具完成顺序、进入上下文的顺序。独立读可并行，修改同一场景时使用版本校验或串行。并行调用需要共享同一 snapshotId，才能保证比较基于同一个时刻。
+
+<details class="ml-practice"><summary>自测：工具读取的值都是真实值，为什么仍会给出错误判断？</summary><p>它们可能来自不同时刻、不同坐标或不同单位，也可能已经过期。返回值的真实性与组合时的一致性都要检查。把这些要求写进工具契约和执行校验，比只在提示中提醒更可检查。</p></details>
