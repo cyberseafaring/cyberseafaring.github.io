@@ -256,10 +256,14 @@
       case 'reset': selected = null; search.value = ''; group.value = 'all'; view.value = 'overview'; intro(); refresh(true); break;
     }
   }));
-  search.addEventListener('input', () => { selected = null; intro(); refresh(true); });
+  search.addEventListener('input', () => {
+    selected = null;
+    if (!search.value.trim() && view.value === 'focus') view.value = 'overview';
+    intro(); refresh(true);
+  });
   group.addEventListener('change', () => { if (group.value !== 'all') view.value = 'all'; selected = null; intro(); refresh(true); });
   view.addEventListener('change', () => {
-    if (view.value === 'focus' && !selected) selected = byId.get('article-what-is-pi');
+    if (view.value === 'focus' && !selected) selected = nodes.find(n => n.kind === 'article' && (group.value === 'all' || n.group === group.value));
     if (view.value === 'focus') choose(selected, false); else { selected = null; intro(); refresh(true); }
   });
   root.addEventListener('keydown', event => {
